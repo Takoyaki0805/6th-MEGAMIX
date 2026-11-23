@@ -18,7 +18,7 @@ SOURCE_DIR = Path(os.environ.get("BM_SOURCE_DIR") or ROOT_DIR / "source")
 # disc_id -> (image file name, executable checked, SHA-1 of that executable)
 SOURCE_DISCS: dict[str, tuple[str, str, str]] = {
     "2ndmix": ("beatmania.bin", "SLPM_861.26", "53a0c091d7a7e0370156bfd5a62307ec2f0d4625"),
-    "yebisumix": ("YabiusMIX.bin", "SLPM_861.27", "2c35bf20b94caa09d1866ce4e679401c3d497271"),
+    "yebisumix": ("YebisuMIX.bin", "SLPM_861.27", "2c35bf20b94caa09d1866ce4e679401c3d497271"),
     "3rdmix": ("3rdMIX.bin", "APPEND.EXE", "996a793a7d2b3130a76e3e45725e2f7b7644ab00"),
     "gottamix": ("GOTTAMIX.BIN", "APPEND.EXE", "6ceac6efad66a2c886e5607d77d42dbaa02310cb"),
     "4thmix": ("4thMIX.bin", "APPEND.EXE", "41de5d3a0591488069f04ef25e1a9c5a924cb381"),
@@ -32,9 +32,23 @@ SOURCE_DISCS: dict[str, tuple[str, str, str]] = {
 }
 
 
+# Other file names accepted for an image (older releases of these tools spelled Yebisu "Yabius").
+FILE_ALIASES: dict[str, tuple[str, ...]] = {"YebisuMIX.bin": ("YabiusMIX.bin",)}
+
+
+def disc_path(src_dir: Path, fname: str) -> Path:
+    """`src_dir / fname`, or the first existing alias of `fname` when only that is present."""
+    path = Path(src_dir) / fname
+    if not path.is_file():
+        for alt in FILE_ALIASES.get(fname, ()):
+            if (Path(src_dir) / alt).is_file():
+                return Path(src_dir) / alt
+    return path
+
+
 def present_discs(src_dir: Path) -> set[str]:
     """disc_ids whose image file is in `src_dir`."""
-    return {did for did, (fname, _exe, _sha) in SOURCE_DISCS.items() if (Path(src_dir) / fname).is_file()}
+    return {did for did, (fname, _exe, _sha) in SOURCE_DISCS.items() if disc_path(src_dir, fname).is_file()}
 
 
 def verify_sources(src_dir: Path, discs: set[str] | None = None) -> None:
@@ -45,7 +59,7 @@ def verify_sources(src_dir: Path, discs: set[str] | None = None) -> None:
     for did, (fname, exe_name, sha1) in SOURCE_DISCS.items():
         if discs is not None and did not in discs:
             continue
-        path = Path(src_dir) / fname
+        path = disc_path(src_dir, fname)
         if not path.is_file():
             problems.append(f"{did}: {path} not found")
             continue

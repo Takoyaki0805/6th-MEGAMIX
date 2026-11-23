@@ -49,7 +49,7 @@ PS1 版 5 鍵『beatmania』シリーズ **全 12 作の全楽曲** を、最終
 | `disc_id` | ファイル名 | タイトル |
 |---|---|---|
 | `2ndmix` | `beatmania.bin` | beatmania（ARCADE 2ndMIX） |
-| `yebisumix` | `YabiusMIX.bin` | beatmania APPEND Yebisu MIX |
+| `yebisumix` | `YebisuMIX.bin`（旧名 `YabiusMIX.bin` でも可） | beatmania APPEND Yebisu MIX |
 | `3rdmix` | `3rdMIX.bin` | beatmania APPEND 3rdMIX |
 | `gottamix` | `GOTTAMIX.BIN` | beatmania APPEND GOTTAMIX |
 | `4thmix` | `4thMIX.bin` | beatmania APPEND 4thMIX |

@@ -45,6 +45,7 @@ from extract_all_songs import (
 )
 from konami_lzss import decompress_append_exe
 from psx_iso import FORM1_DATA_SIZE, PsxBinImage
+from source_discs import disc_path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_JSON_OUT = ROOT_DIR / "docs" / "master_song_manifest.json"
@@ -55,7 +56,7 @@ SAFE_BGA0_HEAP_LIMIT = 0x9A000  # 616 KB expanded heap in SLPM_870.12
 
 DISC_FILES: dict[str, str] = {
     "2ndmix": "beatmania.bin",
-    "yebisumix": "YabiusMIX.bin",
+    "yebisumix": "YebisuMIX.bin",
     "3rdmix": "3rdMIX.bin",
     "gottamix": "GOTTAMIX.BIN",
     "4thmix": "4thMIX.bin",
@@ -125,12 +126,12 @@ def load_all_discs(src_dir: Path, discs: set[str] | None = None) -> dict[str, Di
 
     for fname, did, dtitle in [
         ("beatmania.bin", "2ndmix", "beatmania (Arcade Disc / 2ndMIX)"),
-        ("YabiusMIX.bin", "yebisumix", "beatmania (Append Disc / YebisuMIX)"),
+        ("YebisuMIX.bin", "yebisumix", "beatmania (Append Disc / YebisuMIX)"),
         ("3rdMIX.bin", "3rdmix", "beatmania APPEND 3rdMIX"),
         ("GOTTAMIX.BIN", "gottamix", "beatmania APPEND GOTTAMIX"),
     ]:
         if did in want:
-            sgs, _ = extract_early_gen(src_dir / fname, did, dtitle)
+            sgs, _ = extract_early_gen(disc_path(src_dir, fname), did, dtitle)
             discs_raw.append((did, fname, sgs))
 
     if "4thmix" in want:
@@ -163,7 +164,7 @@ def load_all_discs(src_dir: Path, discs: set[str] | None = None) -> dict[str, Di
 
     out: dict[str, DiscData] = {}
     for did, fname, songs in discs_raw:
-        bpath = src_dir / fname
+        bpath = disc_path(src_dir, fname)
         toc_sec = songs[0].bmdata_toc_sector if songs else 0
         with PsxBinImage(str(bpath)) as img:
             files = {e.name: e for e in img.list_files()}

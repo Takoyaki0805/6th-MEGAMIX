@@ -39,7 +39,7 @@ DISC_CATALOG: tuple[DiscSpec, ...] = (
         year=1998,
         disc_type="append",
         product_codes=("SLPM-86127", "SLPM-86391"),
-        expected_filenames=("YabiusMIX.bin", "YebisuMIX.bin"),
+        expected_filenames=("YebisuMIX.bin", "YabiusMIX.bin"),
     ),
     DiscSpec(
         key="3rd_mini",

@@ -17,7 +17,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from psx_iso import PsxBinImage
 from konami_lzss import decompress_append_exe
-from source_discs import SOURCE_DIR  # noqa: E402
+from source_discs import SOURCE_DIR, disc_path  # noqa: E402
 
 DEFAULT_SOURCE_DIR = SOURCE_DIR
 DEFAULT_REPORT_PATH = (
@@ -884,12 +884,12 @@ def main() -> int:
 
     early_specs = [
         ("beatmania.bin", "2ndmix", "beatmania (Arcade Disc / 2ndMIX)"),
-        ("YabiusMIX.bin", "yebisumix", "beatmania (Append Disc / YebisuMIX)"),
+        ("YebisuMIX.bin", "yebisumix", "beatmania (Append Disc / YebisuMIX)"),
         ("3rdMIX.bin", "3rdmix", "beatmania APPEND 3rdMIX"),
         ("GOTTAMIX.BIN", "gottamix", "beatmania APPEND GOTTAMIX"),
     ]
     for fname, did, dtitle in early_specs:
-        songs, n_mch = extract_early_gen(src / fname, did, dtitle)
+        songs, n_mch = extract_early_gen(disc_path(src, fname), did, dtitle)
         all_disc_results.append((did, dtitle, songs, n_mch))
 
     songs4, mch4 = extract_4thmix(src / "4thMIX.bin")

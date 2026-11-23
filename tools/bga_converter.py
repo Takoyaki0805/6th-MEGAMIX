@@ -28,7 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from psx_iso import FORM1_DATA_SIZE, PsxBinImage
-from source_discs import SOURCE_DIR  # noqa: E402
+from source_discs import SOURCE_DIR, disc_path  # noqa: E402
 
 DEFAULT_SOURCE_DIR = SOURCE_DIR
 DEFAULT_CATALOG_PATH = (
@@ -135,7 +135,7 @@ BGA1_VM_OP_LEN_REVA: dict[int, int] = {
 
 LEGACY_DISC_SPECS: list[tuple[str, str, int, bool]] = [
     ("2ndmix", "beatmania.bin", 0, True),
-    ("yebisumix", "YabiusMIX.bin", 0, True),
+    ("yebisumix", "YebisuMIX.bin", 0, True),
     ("3rdmix", "3rdMIX.bin", 0, True),
     ("gottamix", "GOTTAMIX.BIN", 0, True),
     ("4thmix", "4thMIX.bin", 10000, True),
@@ -674,7 +674,7 @@ def main(argv: list[str] | None = None) -> int:
         b2_upgraded = 0
         b2_first_err: tuple[int, str] | None = None
 
-        with PsxBinImage(str(args.source_dir / fname)) as img:
+        with PsxBinImage(str(disc_path(args.source_dir, fname))) as img:
             bm = {e.name: e for e in img.list_files()}["BMDATA.PAK"]
             for b1_idx in sorted(bga1_by_disc[did]):
                 raw = _read_bm_entry(img, bm.lba, toc_sec, b1_idx)

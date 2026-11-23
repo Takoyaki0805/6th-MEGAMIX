@@ -72,7 +72,7 @@ from psx_iso import (  # noqa: E402
     SYNC_BYTES,
     PsxBinImage,
 )
-from source_discs import SOURCE_DIR  # noqa: E402
+from source_discs import SOURCE_DIR, disc_path  # noqa: E402
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE_DIR = SOURCE_DIR
@@ -84,7 +84,7 @@ XA_CACHE_VERSION = "v1"
 
 DISC_FILES: dict[str, str] = {
     "2ndmix": "beatmania.bin",
-    "yebisumix": "YabiusMIX.bin",
+    "yebisumix": "YebisuMIX.bin",
     "3rdmix": "3rdMIX.bin",
     "gottamix": "GOTTAMIX.BIN",
     "4thmix": "4thMIX.bin",
@@ -377,7 +377,7 @@ def load_source_discs(src_dir: Path, discs: set[str] | None = None) -> dict[str,
     for did, fname in DISC_FILES.items():
         if discs is not None and did not in discs:
             continue
-        path = src_dir / fname
+        path = disc_path(src_dir, fname)
         if not path.is_file():
             raise FileNotFoundError(f"Missing source disc {did}: {path}")
         with PsxBinImage(str(path)) as img:

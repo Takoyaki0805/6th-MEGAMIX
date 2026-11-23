@@ -372,9 +372,11 @@ class SourceDisc:
         return data, raws
 
 
-def load_source_discs(src_dir: Path) -> dict[str, SourceDisc]:
+def load_source_discs(src_dir: Path, discs: set[str] | None = None) -> dict[str, SourceDisc]:
     out: dict[str, SourceDisc] = {}
     for did, fname in DISC_FILES.items():
+        if discs is not None and did not in discs:
+            continue
         path = src_dir / fname
         if not path.is_file():
             raise FileNotFoundError(f"Missing source disc {did}: {path}")
@@ -857,6 +859,7 @@ def select_legacy_logo(p4, bank2, buf: int, frame: int) -> dict:
 def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dict, bank2_epd: bytes,
                     aliases: list[tuple[int, int, str]] = (), save_stage: int = 3, sran_diag: bool = False,
                     sran_ident: bool = False, selbgm_table: list[int] | None = None,
+                    selbgm_values: list[str] | None = None,
                     measure: bool = False) -> dict:
     """Relocate the song table into EXT with every legacy song appended (ids 67..) and apply the
     Phase 4 select-path widening (tools/phase4_songs.py)."""
@@ -914,7 +917,11 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
     p4.candidate_list()
     p4.played_list()
     p4.stage_rows()
-    rows = mod_rows(DISC_TAGS)
+    # Only the legacy discs that own songs in this build (a build from fewer source discs drops the rest
+    # from VERSION, the version sort ranks and the RECORDS tags).
+    owners = {s["disc_id"] for s in legacy}
+    disc_tags = {d: t for d, t in DISC_TAGS.items() if d in owners}
+    rows = mod_rows(disc_tags, *([selbgm_values] if selbgm_values else []))
     alloc_mod_settings(p4, rows)
     work_size = p4.select_work(work_bytes(rows))
     p4.random_pool()
@@ -924,9 +931,9 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
             if save_stage else {})
     p4.misc()
     # Version sort (sort mode 2): legacy discs in release order, then 6th / CORE / CS (song +0x0C).
-    ranks = [len(DISC_TAGS) + struct.unpack_from("<h", native, i * SONG_ENTRY_SIZE + 0x0C)[0] if i < FIRST_LEGACY
+    ranks = [len(disc_tags) + struct.unpack_from("<h", native, i * SONG_ENTRY_SIZE + 0x0C)[0] if i < FIRST_LEGACY
              else 0 for i in range(FIRST_LEGACY)]
-    ranks += [list(DISC_TAGS).index(s["disc_id"]) for s in legacy]
+    ranks += [list(disc_tags).index(s["disc_id"]) for s in legacy]
     version_tbl = p4.version_sort(bytes(ranks))
     params = {}
     for name, off in (("title", 0x2E), ("artist", 0x14), ("genre", 0x16)):
@@ -935,9 +942,9 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
         xs = [struct.unpack_from("<h", q, 8)[0] for q in tp]
         right = min(xs) < 0
         params[name] = (tp[0][2], struct.unpack_from("<h", tp[0], 10)[0], int(right), max(xs) + 9 if right else min(xs))
-    tags = list(DISC_TAGS.values())
+    tags = list(disc_tags.values())
     p4.labels(bank2, params, artist_ptrs, extra_slots=n_slots(rows) + len(tags) + 1)
-    filt = build_list_filter(p4, version_tbl, len(DISC_TAGS))
+    filt = build_list_filter(p4, version_tbl, len(disc_tags))
     if selbgm_table:
         from phase4_selbgm import build_select_bgm
         filt.update(build_select_bgm(p4, selbgm_table))
@@ -1010,6 +1017,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="folder with the 12 source .bin images (default: BM_SOURCE_DIR or ./source)")
     ap.add_argument("--no-source-check", action="store_true",
                     help="skip the SHA-1 check of each source disc's executable")
+    ap.add_argument("--discs", default="",
+                    help="comma-separated disc_ids to build from (default: every disc found in --source-dir; "
+                         "6th_core is always used). Songs of the other discs are left out")
     ap.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     ap.add_argument("--prefix", default=DEFAULT_PREFIX)
@@ -1054,6 +1064,26 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     t_all = time.perf_counter()
+    from source_discs import present_discs
+    have = present_discs(args.source_dir)
+    if args.discs:
+        want = {d for d in args.discs.split(",") if d} | {"6th_core"}
+        if want - set(DISC_FILES):
+            raise SystemExit(f"--discs: unknown disc_id(s) {sorted(want - set(DISC_FILES))}")
+        have &= want
+    if "6th_core" not in have:
+        raise SystemExit(f"6thMIX + CORE REMIX ({DISC_FILES['6th_core']}) is required in {args.source_dir}")
+    if have != set(DISC_FILES):
+        missing = sorted(set(DISC_FILES) - have, key=list(DISC_FILES).index)
+        print(f"[0/7] {len(have)}/12 source discs (missing: {', '.join(missing)}): "
+              "their songs are left out")
+        if args.manifest == DEFAULT_MANIFEST:
+            import build_manifest
+            args.out_dir.mkdir(parents=True, exist_ok=True)
+            args.manifest = args.out_dir / f"{args.prefix}_manifest.json"
+            build_manifest.main(["--source-dir", str(args.source_dir), "--discs", ",".join(sorted(have)),
+                                 "--json-out", str(args.manifest),
+                                 "--md-out", str(args.out_dir / f"{args.prefix}_manifest.md")])
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     summ = manifest["summary"]
     assets = manifest["bmdata_assets"]
@@ -1065,9 +1095,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.no_source_check:
         from source_discs import verify_sources
-        verify_sources(args.source_dir)
-    print(f"[1/7] Loading 12 source discs from {args.source_dir} ...")
-    discs = load_source_discs(args.source_dir)
+        verify_sources(args.source_dir, have)
+    print(f"[1/7] Loading {len(have)} source discs from {args.source_dir} ...")
+    discs = load_source_discs(args.source_dir, have)
     base = discs["6th_core"]
     base_img = base.open()
     base_files = {e.name: e for e in base_img.list_files()}
@@ -1079,10 +1109,11 @@ def main(argv: list[str] | None = None) -> int:
     if (sys6_count + 1) * 8 > (1 << TOC_PAK_STRIDE_SHIFT):
         raise RuntimeError(f"SYS6TH TOC ({sys6_count} entries) does not fit the 0x1000 pak slot")
     sys6_new: bytes | None = None   # rebuilt SYS6TH.PAK (else relocated verbatim)
-    selbgm_table = None
+    selbgm_table = selbgm_values = None
     if args.full_list:
         from phase4_selbgm import append_pak, build_hybrids
-        sb_entries, selbgm_table, sb_notes = build_hybrids(base_img, {d: str(x.path) for d, x in discs.items()})
+        sb_entries, selbgm_table, sb_notes, selbgm_values = build_hybrids(
+            base_img, {d: str(x.path) for d, x in discs.items()})
         sys6_new = append_pak(base_img.read_file_form1(sys6)[:sys6.size], sb_entries)
         n6 = struct.unpack_from("<I", sys6_new, 4)[0]
         if (n6 + 1) * 8 > (1 << TOC_PAK_STRIDE_SHIFT):
@@ -1167,7 +1198,7 @@ def main(argv: list[str] | None = None) -> int:
                 aliases.append((int(a0_s), int(gid_s), mode))
                 print(f"    alias a0={a0_s} (6th '{titles[gid_by_a0[int(a0_s)]]}') <- {titles[int(gid_s)]} [{mode}]")
         full = build_full_list(exe, ext, manifest, mch_rows, bank2_epd, aliases, args.save_stage, args.sran_diag,
-                               args.sran_ident, selbgm_table, args.measure)
+                               args.sran_ident, selbgm_table, selbgm_values, args.measure)
         apply_checked_patches(exe, full["patches"])
         patch_log += full["patches"]
         song_base = full["song_base"]

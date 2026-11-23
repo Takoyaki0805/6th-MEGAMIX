@@ -54,7 +54,7 @@ PAGES = ["MOD MENU", "UI CUSTOMIZE"]  # START cycles OPTION -> MOD MENU -> UI CU
 MAX_ROWS = 8  # rows per page that fit above the OPTION box (the box grows upwards to y = 1)
 
 
-def mod_rows(disc_tags: dict[str, str]) -> list[tuple[str, list[str], str, int]]:
+def mod_rows(disc_tags: dict[str, str], selbgm_values: list[str] = SELBGM_VALUES) -> list[tuple[str, list[str], str, int]]:
     """(label, values, key, page); value index 0 is the default (BSS starts zeroed). The settings are
     saved in this order (memory card), so new rows go at the end; a page is a contiguous run."""
     return [
@@ -65,7 +65,7 @@ def mod_rows(disc_tags: dict[str, str]) -> list[tuple[str, list[str], str, int]]
         ("GAUGE", GAUGES, "gauge", 0),
         ("SUDDEN+", ["OFF", *map(str, COVER_PCT)], "sudden", 0),
         ("HIDDEN+", ["OFF", *map(str, COVER_PCT)], "hidden", 0),
-        ("SELECT BGM", SELBGM_VALUES, "selbgm", 1),
+        ("SELECT BGM", selbgm_values, "selbgm", 1),
     ]
 
 

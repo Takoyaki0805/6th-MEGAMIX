@@ -166,12 +166,18 @@ def hybrid_bank(base_hdr: bytes, base_body: bytes, src_hdr: bytes, src_body: byt
     return bytes(hdr), body
 
 
-def build_hybrids(base_img: PsxBinImage, disc_paths: dict[str, str]) -> tuple[list[bytes], list[int], list[str]]:
-    """-> (new SYS6TH entries, hdr index per VALUES entry (0 for AUTO), notes)."""
+def build_hybrids(base_img: PsxBinImage, disc_paths: dict[str, str]
+                  ) -> tuple[list[bytes], list[int], list[str], list[str]]:
+    """-> (new SYS6TH entries, hdr index per value (0 for AUTO), notes, values). Sources whose disc
+    is not in `disc_paths` are left out of the values (a build from fewer source discs)."""
     sys6 = read_pak(base_img, "SYS6TH")
     n0 = len(sys6)
-    entries, table, notes = [], [0], []
+    entries, table, notes, values = [], [0], [], ["AUTO"]
     for s in SOURCES:
+        if s.disc_id is not None and s.disc_id not in disc_paths:
+            notes.append(f"{s.label}: {s.disc_id} not available -- left out")
+            continue
+        values.append(s.label)
         if s.disc_id is None and s.hdr == SELECT_BANK:
             table.append(SELECT_BANK)
             notes.append(f"{s.label}: SYS6TH[{SELECT_BANK}] as is")
@@ -187,7 +193,7 @@ def build_hybrids(base_img: PsxBinImage, disc_paths: dict[str, str]) -> tuple[li
         table.append(idx)
         notes.append(f"{s.label}: {s.disc_id or '6th_core'} {s.pak}@{s.toc_sector}[{s.hdr}] -> SYS6TH[{idx}] "
                      f"(hdr {len(h)} B, body {len(b)} B)")
-    return entries, table, notes
+    return entries, table, notes, values
 
 
 def append_pak(pak: bytes, entries: list[bytes]) -> bytes:

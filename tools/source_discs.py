@@ -32,12 +32,19 @@ SOURCE_DISCS: dict[str, tuple[str, str, str]] = {
 }
 
 
-def verify_sources(src_dir: Path) -> None:
-    """Raise SystemExit naming every missing image / unexpected pressing."""
+def present_discs(src_dir: Path) -> set[str]:
+    """disc_ids whose image file is in `src_dir`."""
+    return {did for did, (fname, _exe, _sha) in SOURCE_DISCS.items() if (Path(src_dir) / fname).is_file()}
+
+
+def verify_sources(src_dir: Path, discs: set[str] | None = None) -> None:
+    """Raise SystemExit naming every missing image / unexpected pressing among `discs` (default all)."""
     from psx_iso import PsxBinImage
 
     problems = []
     for did, (fname, exe_name, sha1) in SOURCE_DISCS.items():
+        if discs is not None and did not in discs:
+            continue
         path = Path(src_dir) / fname
         if not path.is_file():
             problems.append(f"{did}: {path} not found")

@@ -12,6 +12,7 @@ and emits:
 from __future__ import annotations
 
 import argparse
+import contextlib
 from dataclasses import asdict, dataclass, field
 import hashlib
 import json
@@ -117,7 +118,9 @@ class DiscData:
         return bytes(raw[:sz])
 
 
-def load_all_discs(src_dir: Path) -> dict[str, DiscData]:
+def load_all_discs(src_dir: Path, discs: set[str] | None = None) -> dict[str, DiscData]:
+    """Extract every disc in `discs` (default: all 12; 6th_core is always required)."""
+    want = set(DISC_FILES) if discs is None else set(discs) | {"6th_core"}
     discs_raw: list[tuple[str, str, list[SongEntryInfo]]] = []
 
     for fname, did, dtitle in [
@@ -126,28 +129,34 @@ def load_all_discs(src_dir: Path) -> dict[str, DiscData]:
         ("3rdMIX.bin", "3rdmix", "beatmania APPEND 3rdMIX"),
         ("GOTTAMIX.BIN", "gottamix", "beatmania APPEND GOTTAMIX"),
     ]:
-        sgs, _ = extract_early_gen(src_dir / fname, did, dtitle)
-        discs_raw.append((did, fname, sgs))
+        if did in want:
+            sgs, _ = extract_early_gen(src_dir / fname, did, dtitle)
+            discs_raw.append((did, fname, sgs))
 
-    s4, _ = extract_4thmix(src_dir / "4thMIX.bin")
-    discs_raw.append(("4thmix", "4thMIX.bin", s4))
+    if "4thmix" in want:
+        s4, _ = extract_4thmix(src_dir / "4thMIX.bin")
+        discs_raw.append(("4thmix", "4thMIX.bin", s4))
 
     for fname, did, dtitle, sbase, scnt, uoff, moff, mcnt, is_club in [
         ("5thMIX.bin", "5thmix", "beatmania APPEND 5thMIX", 0x05E8C4, 101, 0x060D74, 0x0628B0, 63, False),
         ("GOTTAMIX2.BIN", "gottamix2", "beatmania APPEND GOTTAMIX2 ~Going Global~", 0x05956C, 47, 0x05A650, 0x05C180, 71, False),
         ("ClubMIX.BIN", "clubmix", "beatmania APPEND ClubMIX", 0x05B964, 83, 0x05D738, 0x05F2F8, 66, True),
     ]:
-        sgs, _ = extract_mid_92b(src_dir / fname, did, dtitle, sbase, scnt, uoff, moff, mcnt, is_club)
-        discs_raw.append((did, fname, sgs))
+        if did in want:
+            sgs, _ = extract_mid_92b(src_dir / fname, did, dtitle, sbase, scnt, uoff, moff, mcnt, is_club)
+            discs_raw.append((did, fname, sgs))
 
-    st, _ = extract_tokyo(src_dir / "THE SOUND OF TOKYO.BIN")
-    discs_raw.append(("sound_of_tokyo", "THE SOUND OF TOKYO.BIN", st))
+    if "sound_of_tokyo" in want:
+        st, _ = extract_tokyo(src_dir / "THE SOUND OF TOKYO.BIN")
+        discs_raw.append(("sound_of_tokyo", "THE SOUND OF TOKYO.BIN", st))
 
-    sbh, _ = extract_best_hits(src_dir / "BEST HITS.BIN")
-    discs_raw.append(("best_hits", "BEST HITS.BIN", sbh))
+    if "best_hits" in want:
+        sbh, _ = extract_best_hits(src_dir / "BEST HITS.BIN")
+        discs_raw.append(("best_hits", "BEST HITS.BIN", sbh))
 
-    sdct, _ = extract_dreams_come_true(src_dir / "featuring DREAMS COME TRUE.bin")
-    discs_raw.append(("dreams_come_true", "featuring DREAMS COME TRUE.bin", sdct))
+    if "dreams_come_true" in want:
+        sdct, _ = extract_dreams_come_true(src_dir / "featuring DREAMS COME TRUE.bin")
+        discs_raw.append(("dreams_come_true", "featuring DREAMS COME TRUE.bin", sdct))
 
     s6, _ = extract_6th_core(src_dir / "6thMIX&CORE.bin")
     discs_raw.append(("6th_core", "6thMIX&CORE.bin", s6))
@@ -392,19 +401,20 @@ def _collapse_same_disc_pairs(songs: list[SongEntryInfo], disc_id: str, merge_lo
 def _merge_intra_disc_difficulties(records_by_disc: dict[str, list[dict]], disc_data: dict[str, DiscData], merge_log: list[str]) -> None:
     """Merge intra-disc Hard Version (gottamix, gottamix2) and ANOTHER (sound_of_tokyo) into base songs."""
     # 1. GOTTAMIX: sid=23 ("R&B(hard version)") -> sid=11 ("R&B")
-    g_recs = records_by_disc["gottamix"]
-    base_11 = next(r for r in g_recs if r["sid"] == 11)
-    hard_23 = next(r for r in g_recs if r["sid"] == 23)
-    for c in hard_23["charts"]:
-        dc = dict(c)
-        dc["label"] = dc["label"].replace("_N", "_H")
-        base_11["charts"].append(dc)
-    g_recs.remove(hard_23)
-    # Check BGA diff
-    bga_diff = hard_23["bga_indices"] != base_11["bga_indices"]
-    merge_log.append(
-        f"[intra-diff] gottamix: merged sid=23 '{hard_23['title']}' (R&B(hard version)) as 1P_H/2P_H into sid=11 (bga_indices base={base_11['bga_indices']} vs hard={hard_23['bga_indices']}, diff={bga_diff})"
-    )
+    if "gottamix" in records_by_disc:
+        g_recs = records_by_disc["gottamix"]
+        base_11 = next(r for r in g_recs if r["sid"] == 11)
+        hard_23 = next(r for r in g_recs if r["sid"] == 23)
+        for c in hard_23["charts"]:
+            dc = dict(c)
+            dc["label"] = dc["label"].replace("_N", "_H")
+            base_11["charts"].append(dc)
+        g_recs.remove(hard_23)
+        # Check BGA diff
+        bga_diff = hard_23["bga_indices"] != base_11["bga_indices"]
+        merge_log.append(
+            f"[intra-diff] gottamix: merged sid=23 '{hard_23['title']}' (R&B(hard version)) as 1P_H/2P_H into sid=11 (bga_indices base={base_11['bga_indices']} vs hard={hard_23['bga_indices']}, diff={bga_diff})"
+        )
 
     # 1b. BEST HITS: merge sid=15 ("R&B(hard version)") -> sid=14 ("R&B") so duplicate Hunting won't split cluster
     bh_recs = records_by_disc.get("best_hits", [])
@@ -421,7 +431,7 @@ def _merge_intra_disc_difficulties(records_by_disc: dict[str, list[dict]], disc_
         )
 
     # 2. GOTTAMIX2: merge 6 "(Hard Version)" entries into Normal base entries
-    g2_recs = records_by_disc["gottamix2"]
+    g2_recs = records_by_disc.get("gottamix2", [])
     by_title_g2: dict[str, list[dict]] = {}
     for r in g2_recs:
         by_title_g2.setdefault(normalize_key(r["title"]), []).append(r)
@@ -442,7 +452,7 @@ def _merge_intra_disc_difficulties(records_by_disc: dict[str, list[dict]], disc_
         g2_recs.remove(x)
 
     # 3. THE SOUND OF TOKYO: merge 7 "(ANOTHER)" entries (sid 17..23) into base (sid 4..16) as 1P_A/2P_A
-    tk_recs = records_by_disc["sound_of_tokyo"]
+    tk_recs = records_by_disc.get("sound_of_tokyo", [])
     by_base_tk: dict[str, list[dict]] = {}
     for r in tk_recs:
         base_t = re.sub(r"\s*\(ANOTHER\)$", "", r["title"], flags=re.IGNORECASE).strip()
@@ -756,25 +766,29 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source-dir", type=Path, default=DEFAULT_SOURCE_DIR)
     parser.add_argument("--json-out", type=Path, default=DEFAULT_JSON_OUT)
     parser.add_argument("--md-out", type=Path, default=DEFAULT_MD_OUT)
+    parser.add_argument("--discs", default="",
+                        help="comma-separated disc_ids to use (default: all 12; 6th_core is always included)")
     args = parser.parse_args(argv)
 
-    print(f"Loading all 12 discs from {args.source_dir} ...")
-    disc_data = load_all_discs(args.source_dir)
+    discs = {d for d in args.discs.split(",") if d} or None
+    if discs and discs - set(DISC_FILES):
+        raise SystemExit(f"unknown disc_id(s): {sorted(discs - set(DISC_FILES))}")
+    print(f"Loading {'all 12' if discs is None else len(discs | {'6th_core'})} discs from {args.source_dir} ...")
+    disc_data = load_all_discs(args.source_dir, discs)
 
     merge_log: list[str] = []
     records_by_disc: dict[str, list[dict]] = {}
-    disc_order = [
+    disc_order = [d for d in (
         "2ndmix", "yebisumix", "3rdmix", "gottamix", "4thmix",
         "5thmix", "best_hits", "gottamix2", "clubmix", "dreams_come_true", "sound_of_tokyo", "6th_core",
-    ]
+    ) if d in disc_data]
     for did in disc_order:
         records_by_disc[did] = _collapse_same_disc_pairs(disc_data[did].songs, did, merge_log)
 
     _merge_intra_disc_difficulties(records_by_disc, disc_data, merge_log)
 
-    hidden = extract_hidden_92b(args.source_dir / "5thMIX.bin", "5thmix") + extract_hidden_92b(
-        args.source_dir / "ClubMIX.BIN", "clubmix"
-    )
+    hidden = [h for did, fname in (("5thmix", "5thMIX.bin"), ("clubmix", "ClubMIX.BIN")) if did in disc_data
+              for h in extract_hidden_92b(args.source_dir / fname, did)]
     _merge_hidden_structs(records_by_disc, hidden, merge_log)
 
     # Attach exact MCH tuple to every chart slot and inspect chart SHA1 / notes
@@ -902,14 +916,14 @@ def main(argv: list[str] | None = None) -> int:
         kept_by_ckey.setdefault(ck, []).append(r)
 
     bh_another_log: list[str] = []
-    bh_dd = disc_data["best_hits"]
+    bh_dd = disc_data.get("best_hits")
     bh_with_another = [
-        r for r in records_by_disc["best_hits"]
+        r for r in records_by_disc.get("best_hits", [])
         if any(c["label"].endswith("_A") for c in r["charts"])
     ]
-    assert len(bh_with_another) == 11, f"Expected 11 BEST HITS ANOTHER songs, got {len(bh_with_another)}"
+    assert bh_dd is None or len(bh_with_another) == 11, f"Expected 11 BEST HITS ANOTHER songs, got {len(bh_with_another)}"
 
-    with PsxBinImage(str(bh_dd.bin_path)) as bh_img:
+    with (PsxBinImage(str(bh_dd.bin_path)) if bh_dd else contextlib.nullcontext()) as bh_img:
         for bh_song in bh_with_another:
             ck = canonical_cross_disc_key(bh_song["title"], bh_song["genre"], "best_hits")
             matches = [

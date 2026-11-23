@@ -1,0 +1,50 @@
+# Working / build / extracted artifacts (never commit copyrighted assets)
+work/
+build/
+extracted/
+output/
+tmp/
+
+# PS1 disc images and raw game binaries
+*.bin
+*.BIN
+*.cue
+*.CUE
+*.iso
+*.ISO
+*.img
+*.IMG
+*.chd
+*.CHD
+*.ecm
+*.ECM
+*.PAK
+*.pak
+*.STR
+*.str
+*.XA
+*.xa
+*.VAG
+*.vag
+*.TIM
+*.tim
+*.EXE
+*.exe
+SLPM_*
+SCPS_*
+SLES_*
+*.mcd
+*.mcr
+*.srm
+
+# Python / IDE
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# source disc images (BM_SOURCE_DIR default)
+/source/
+

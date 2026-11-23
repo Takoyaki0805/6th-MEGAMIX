@@ -2,12 +2,14 @@
 """Where the 12 source disc images live, and which pressings the tools were written against.
 
 The folder is `--source-dir` where a tool has that option, else the `BM_SOURCE_DIR` environment
-variable, else `source/` at the repository root. No disc data is stored here: only SHA-1 digests of
-each disc's executable, used to refuse a different pressing / bad dump before a build.
+variable, else `source/` at the repository root. Images are recognised by content, so any file name
+works. No disc data is stored here: only SHA-1 digests of each disc's executable, which identify
+the image and refuse a different pressing / bad dump.
 """
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import os
 from pathlib import Path
@@ -15,7 +17,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SOURCE_DIR = Path(os.environ.get("BM_SOURCE_DIR") or ROOT_DIR / "source")
 
-# disc_id -> (image file name, executable checked, SHA-1 of that executable)
+# disc_id -> (usual image file name, executable checked, SHA-1 of that executable)
 SOURCE_DISCS: dict[str, tuple[str, str, str]] = {
     "2ndmix": ("beatmania.bin", "SLPM_861.26", "53a0c091d7a7e0370156bfd5a62307ec2f0d4625"),
     "yebisumix": ("YebisuMIX.bin", "SLPM_861.27", "2c35bf20b94caa09d1866ce4e679401c3d497271"),
@@ -32,47 +34,69 @@ SOURCE_DISCS: dict[str, tuple[str, str, str]] = {
 }
 
 
-# Other file names accepted for an image (older releases of these tools spelled Yebisu "Yabius").
-FILE_ALIASES: dict[str, tuple[str, ...]] = {"YebisuMIX.bin": ("YabiusMIX.bin",)}
+def _exe_sha1(img, name: str) -> str | None:
+    e = {f.name: f for f in img.list_files()}.get(name)
+    return hashlib.sha1(img.read_file_form1(e)[:e.size]).hexdigest() if e else None
+
+
+@functools.lru_cache(maxsize=None)
+def scan_sources(src_dir: str) -> tuple[dict[str, Path], tuple[tuple[Path, str], ...]]:
+    """Identify every `.bin` under `src_dir` (any file name, subfolders too) by its executable's SHA-1.
+
+    Returns ({disc_id: image path}, ((unrecognised image, reason), ...)). The expected file name is
+    tried first, so a folder laid out as in the README is matched without reading the other images.
+    """
+    from psx_iso import PsxBinImage
+
+    root = Path(src_dir)
+    by_exe: dict[str, dict[str, str]] = {}
+    for did, (_fname, exe, sha) in SOURCE_DISCS.items():
+        by_exe.setdefault(exe, {})[sha] = did
+    bins = sorted((p for p in root.rglob("*") if p.is_file() and p.suffix.lower() == ".bin"),
+                  key=lambda p: (p.name not in {f for f, _e, _s in SOURCE_DISCS.values()}, str(p).lower()))
+    found: dict[str, Path] = {}
+    unknown: list[tuple[Path, str]] = []
+    for path in bins:
+        if len(found) == len(SOURCE_DISCS):
+            break
+        try:
+            with PsxBinImage(str(path)) as img:
+                names = {f.name for f in img.list_files()}
+                hit = None
+                for exe, shas in by_exe.items():
+                    if exe in names:
+                        did = shas.get(_exe_sha1(img, exe) or "")
+                        if did:
+                            hit = did
+                            break
+        except Exception as ex:  # not a 2352-byte/sector data track (audio track, other format, ...)
+            unknown.append((path, f"not a raw 2352-byte/sector PS1 data image ({ex})"))
+            continue
+        if hit is None:
+            unknown.append((path, "not one of the supported pressings (different version or bad dump)"))
+        elif hit not in found:
+            found[hit] = path
+    return found, tuple(unknown)
 
 
 def disc_path(src_dir: Path, fname: str) -> Path:
-    """`src_dir / fname`, or the first existing alias of `fname` when only that is present."""
-    path = Path(src_dir) / fname
-    if not path.is_file():
-        for alt in FILE_ALIASES.get(fname, ()):
-            if (Path(src_dir) / alt).is_file():
-                return Path(src_dir) / alt
-    return path
+    """The image in `src_dir` holding the disc whose expected file name is `fname` (any actual name)."""
+    did = next((d for d, (f, _e, _s) in SOURCE_DISCS.items() if f == fname), None)
+    found, _unknown = scan_sources(str(src_dir))
+    return found.get(did, Path(src_dir) / fname)
 
 
 def present_discs(src_dir: Path) -> set[str]:
-    """disc_ids whose image file is in `src_dir`."""
-    return {did for did, (fname, _exe, _sha) in SOURCE_DISCS.items() if disc_path(src_dir, fname).is_file()}
+    """disc_ids found among the images in `src_dir`."""
+    return set(scan_sources(str(src_dir))[0])
 
 
 def verify_sources(src_dir: Path, discs: set[str] | None = None) -> None:
-    """Raise SystemExit naming every missing image / unexpected pressing among `discs` (default all)."""
-    from psx_iso import PsxBinImage
-
-    problems = []
-    for did, (fname, exe_name, sha1) in SOURCE_DISCS.items():
-        if discs is not None and did not in discs:
-            continue
-        path = disc_path(src_dir, fname)
-        if not path.is_file():
-            problems.append(f"{did}: {path} not found")
-            continue
-        try:
-            with PsxBinImage(str(path)) as img:
-                files = {e.name: e for e in img.list_files()}
-                e = files.get(exe_name)
-                got = hashlib.sha1(img.read_file_form1(e)[:e.size]).hexdigest() if e else None
-        except (OSError, ValueError) as ex:
-            problems.append(f"{did}: {path} is not a raw 2352-byte/sector image ({ex})")
-            continue
-        if got != sha1:
-            problems.append(f"{did}: {path.name} {exe_name} " + (f"sha1 {got} != {sha1}" if got else "missing"))
-    if problems:
-        raise SystemExit("source discs do not match the expected pressings:\n  " + "\n  ".join(problems)
+    """Raise SystemExit naming every disc of `discs` (default all) that no image in `src_dir` matched."""
+    found, unknown = scan_sources(str(src_dir))
+    missing = [did for did in SOURCE_DISCS if (discs is None or did in discs) and did not in found]
+    if missing:
+        lines = [f"{did}: not found (e.g. {SOURCE_DISCS[did][0]})" for did in missing]
+        lines += [f"{p.name}: {why}" for p, why in unknown]
+        raise SystemExit("source discs not found:\n  " + "\n  ".join(lines)
                          + f"\n(source folder: {src_dir}; set --source-dir or BM_SOURCE_DIR)")

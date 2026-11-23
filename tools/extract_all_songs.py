@@ -892,7 +892,7 @@ def main() -> int:
         songs, n_mch = extract_early_gen(disc_path(src, fname), did, dtitle)
         all_disc_results.append((did, dtitle, songs, n_mch))
 
-    songs4, mch4 = extract_4thmix(src / "4thMIX.bin")
+    songs4, mch4 = extract_4thmix(disc_path(src, "4thMIX.bin"))
     all_disc_results.append(("4thmix", "beatmania APPEND 4thMIX", songs4, mch4))
 
     mid92_specs = [
@@ -902,26 +902,26 @@ def main() -> int:
     ]
     for fname, did, dtitle, sbase, scnt, uoff, moff, mcnt, is_club in mid92_specs:
         songs, n_mch = extract_mid_92b(
-            src / fname, did, dtitle, sbase, scnt, uoff, moff, mcnt, is_club
+            disc_path(src, fname), did, dtitle, sbase, scnt, uoff, moff, mcnt, is_club
         )
         all_disc_results.append((did, dtitle, songs, n_mch))
 
-    songst, mcht = extract_tokyo(src / "THE SOUND OF TOKYO.BIN")
+    songst, mcht = extract_tokyo(disc_path(src, "THE SOUND OF TOKYO.BIN"))
     all_disc_results.append(
         ("sound_of_tokyo", "beatmania THE SOUND OF TOKYO", songst, mcht)
     )
 
-    songs_bh, mch_bh = extract_best_hits(src / "BEST HITS.BIN")
+    songs_bh, mch_bh = extract_best_hits(disc_path(src, "BEST HITS.BIN"))
     all_disc_results.append(
         ("best_hits", "beatmania BEST HITS", songs_bh, mch_bh)
     )
 
-    songs_dct, mch_dct = extract_dreams_come_true(src / "featuring DREAMS COME TRUE.bin")
+    songs_dct, mch_dct = extract_dreams_come_true(disc_path(src, "featuring DREAMS COME TRUE.bin"))
     all_disc_results.append(
         ("dreams_come_true", "beatmania featuring DREAMS COME TRUE", songs_dct, mch_dct)
     )
 
-    songs6, mch6 = extract_6th_core(src / "6thMIX&CORE.bin")
+    songs6, mch6 = extract_6th_core(disc_path(src, "6thMIX&CORE.bin"))
     all_disc_results.append(
         ("6th_core", "beatmania 6thMIX + CORE REMIX", songs6, mch6)
     )
@@ -1002,7 +1002,7 @@ def main() -> int:
         ]
     )
     for did, fname in (("5thmix", "5thMIX.bin"), ("clubmix", "ClubMIX.BIN")):
-        for h in extract_hidden_92b(src / fname, did):
+        for h in extract_hidden_92b(disc_path(src, fname), did):
             ch_str = ", ".join(
                 f"`{c.label}:{c.chart_idx}/{c.ks_hdr_idx}/{c.ks_body_idx}/{c.mch_id}`" for c in h.charts
             )

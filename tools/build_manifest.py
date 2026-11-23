@@ -135,7 +135,7 @@ def load_all_discs(src_dir: Path, discs: set[str] | None = None) -> dict[str, Di
             discs_raw.append((did, fname, sgs))
 
     if "4thmix" in want:
-        s4, _ = extract_4thmix(src_dir / "4thMIX.bin")
+        s4, _ = extract_4thmix(disc_path(src_dir, "4thMIX.bin"))
         discs_raw.append(("4thmix", "4thMIX.bin", s4))
 
     for fname, did, dtitle, sbase, scnt, uoff, moff, mcnt, is_club in [
@@ -144,22 +144,22 @@ def load_all_discs(src_dir: Path, discs: set[str] | None = None) -> dict[str, Di
         ("ClubMIX.BIN", "clubmix", "beatmania APPEND ClubMIX", 0x05B964, 83, 0x05D738, 0x05F2F8, 66, True),
     ]:
         if did in want:
-            sgs, _ = extract_mid_92b(src_dir / fname, did, dtitle, sbase, scnt, uoff, moff, mcnt, is_club)
+            sgs, _ = extract_mid_92b(disc_path(src_dir, fname), did, dtitle, sbase, scnt, uoff, moff, mcnt, is_club)
             discs_raw.append((did, fname, sgs))
 
     if "sound_of_tokyo" in want:
-        st, _ = extract_tokyo(src_dir / "THE SOUND OF TOKYO.BIN")
+        st, _ = extract_tokyo(disc_path(src_dir, "THE SOUND OF TOKYO.BIN"))
         discs_raw.append(("sound_of_tokyo", "THE SOUND OF TOKYO.BIN", st))
 
     if "best_hits" in want:
-        sbh, _ = extract_best_hits(src_dir / "BEST HITS.BIN")
+        sbh, _ = extract_best_hits(disc_path(src_dir, "BEST HITS.BIN"))
         discs_raw.append(("best_hits", "BEST HITS.BIN", sbh))
 
     if "dreams_come_true" in want:
-        sdct, _ = extract_dreams_come_true(src_dir / "featuring DREAMS COME TRUE.bin")
+        sdct, _ = extract_dreams_come_true(disc_path(src_dir, "featuring DREAMS COME TRUE.bin"))
         discs_raw.append(("dreams_come_true", "featuring DREAMS COME TRUE.bin", sdct))
 
-    s6, _ = extract_6th_core(src_dir / "6thMIX&CORE.bin")
+    s6, _ = extract_6th_core(disc_path(src_dir, "6thMIX&CORE.bin"))
     discs_raw.append(("6th_core", "6thMIX&CORE.bin", s6))
 
     out: dict[str, DiscData] = {}
@@ -796,7 +796,7 @@ def main(argv: list[str] | None = None) -> int:
     _merge_intra_disc_difficulties(records_by_disc, disc_data, merge_log)
 
     hidden = [h for did, fname in (("5thmix", "5thMIX.bin"), ("clubmix", "ClubMIX.BIN")) if did in disc_data
-              for h in extract_hidden_92b(args.source_dir / fname, did)]
+              for h in extract_hidden_92b(disc_path(args.source_dir, fname), did)]
     _merge_hidden_structs(records_by_disc, hidden, merge_log)
 
     # Attach exact MCH tuple to every chart slot and inspect chart SHA1 / notes

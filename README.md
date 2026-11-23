@@ -44,12 +44,12 @@ PS1 版 5 鍵『beatmania』シリーズ **全 12 作の全楽曲** を、最終
 ## 必要なもの
 
 - **Python 3**（標準ライブラリのみ、追加パッケージ不要）。動作確認は Python 3.15 で行っています。
-- **元ディスクのイメージ**（2352 バイト/セクタの `.bin`）。**6thMIX + CORE REMIX は必須**で、ほかの 11 枚は持っているものだけで構いません（足りない作品の曲は入りません）。ファイル名は次のとおりです。
+- **元ディスクのイメージ**（2352 バイト/セクタの `.bin`）。**6thMIX + CORE REMIX は必須**で、ほかの 11 枚は持っているものだけで構いません（足りない作品の曲は入りません）。対応しているディスクは次のとおりです。
 
-| `disc_id` | ファイル名 | タイトル |
+| `disc_id` | ファイル名の例 | タイトル |
 |---|---|---|
 | `2ndmix` | `beatmania.bin` | beatmania（ARCADE 2ndMIX） |
-| `yebisumix` | `YebisuMIX.bin`（旧名 `YabiusMIX.bin` でも可） | beatmania APPEND Yebisu MIX |
+| `yebisumix` | `YebisuMIX.bin` | beatmania APPEND Yebisu MIX |
 | `3rdmix` | `3rdMIX.bin` | beatmania APPEND 3rdMIX |
 | `gottamix` | `GOTTAMIX.BIN` | beatmania APPEND GOTTAMIX |
 | `4thmix` | `4thMIX.bin` | beatmania APPEND 4thMIX |
@@ -61,7 +61,7 @@ PS1 版 5 鍵『beatmania』シリーズ **全 12 作の全楽曲** を、最終
 | `sound_of_tokyo` | `THE SOUND OF TOKYO.BIN` | beatmania THE SOUND OF TOKYO |
 | `6th_core` | `6thMIX&CORE.bin` | beatmania 6thMIX + CORE REMIX（土台になる本体） |
 
-ビルドの最初に、見つかった各ディスクの実行ファイルの SHA-1 を照合します（期待値は [tools/source_discs.py](tools/source_discs.py)）。版違いやダンプの不良があると、そこで止まります。
+ファイル名は自由です。フォルダ（サブフォルダも含む）にある `.bin` を、中に入っている実行ファイルの SHA-1 で見分けます（期待値は [tools/source_discs.py](tools/source_discs.py)）。版違いやダンプの不良があるディスクは見つからない扱いになり、どのファイルが合わなかったかを表示して止まります。CHD などの圧縮形式には対応していません。
 
 ---
 

@@ -1111,3 +1111,102 @@ def build_list_filter(p4, rank_tbl: int, n_tags: int) -> dict:
             raise RuntimeError(f"{note}: 0x{ram:08X} = 0x{word(ram):08X}, expected 0x{van:08X}")
     p4.patches += patches
     return {"mod_filter_pass": c_pass, "mod_list_rebuild": c_rebuild, "mod_stage_row": p4.stage_row}
+
+
+# ---------------- HI-SPEED during play ----------------
+# Scrolling: every note / bar line record (list [0x800B003C], next +0) keeps its distance to the judge
+# line (+20, 16.16 px) and loses the current segment velocity each frame (0x8003E5E0). The velocity
+# ring (8 x 8 B at 0x800AFF98, +0 = BPM x speed [0x80094C64]; [0x800B004C] = segment at the judge line,
+# [0x800B0048] = look-ahead segment) and the look-ahead distance [0x800AFF88] decide when and where new
+# records spawn (0x8003DCB8..: spawn while 0xE00000 - D > look-ahead velocity). Multiplying all of those
+# by new / old keeps every arrival time and only rescales the picture; BPM events read the new speed.
+# Speed value = 790 * s / 16 (s = 16 x1, + 4 per 0.25; 0x8003CD50).
+# Input: the play input loop 0x8003D784 reads each active player's held game bits with
+# `jal 0x80017F9C` at 0x8003D7EC (a0 = player; current [0x800AC2E4 + 2p], previous +4). Game bits:
+# 0x01..0x10 keys 1..5, 0x60 turntable, 0x80 START, 0x100 EFFECT (SELECT).
+HS_LIVE_CALL = 0x8003D7EC
+HELD_FN = 0x80017F9C
+PAD_CUR = 0x800AC2E4
+PLAY_RUN = 0x800B0064       # 1 while the chart plays
+SPEED = 0x80094C64
+LOOKAHEAD = 0x800AFF88
+VEL_RING = 0x800AFF98
+NOTE_LIST = 0x800B003C
+HS_WHITE, HS_BLACK, HS_START = 0x15, 0x0A, 0x80
+HS_MIN, HS_MAX = 16, 16 + 4 * len(HISPEED_STEPS)
+
+
+def build_live_hispeed(p4) -> dict:
+    """START held + white key (1 / 3 / 5) = +0.25, black key (2 / 4) = -0.25, x1.00 .. x8.00 (shared by
+    both sides, like the speed value). The new value is also stored in the MOD HI-SPEED row (x1.00 = OFF)
+    so the next song keeps it. The key press itself is still judged. Stackless, t / a registers only
+    (the caller keeps s0..s7; a0 = player, returns v0 = held bits like 0x80017F9C)."""
+    st = p4.mod_setting
+
+    def scale(a, x):  # x = x * a2 / a1 (a1 > 0), split so that nothing overflows; uses t8, t9
+        a.div(x, "a1"); a.mflo("t8"); a.mfhi("t9"); a.nop(); a.nop()
+        a.mult("t8", "a2"); a.mflo("t8"); a.nop(); a.nop()
+        a.mult("t9", "a2"); a.mflo("t9"); a.nop(); a.nop()
+        a.div("t9", "a1"); a.mflo("t9"); a.nop(); a.nop()
+        a.addu(x, "t8", "t9")
+
+    def live(a):
+        a.andi("t0", "a0", 1); a.sll("t0", "t0", 1)
+        a.la("t1", PAD_CUR); a.addu("t1", "t1", "t0")
+        a.lhu("v0", 0, "t1"); a.lhu("t2", 4, "t1"); a.nop()
+        a.andi("t3", "v0", HS_START)
+        a.beq("t3", "zero", "ret"); a.xor("t2", "v0", "t2")
+        a.and_("t2", "v0", "t2")                       # pressed this frame
+        a.andi("t3", "t2", HS_WHITE); a.andi("t4", "t2", HS_BLACK)
+        a.or_("t5", "t3", "t4")
+        a.beq("t5", "zero", "ret"); a.nop()
+        a.la("t6", PLAY_RUN); a.lw("t6", 0, "t6"); a.addiu("t7", "zero", 1)
+        a.bne("t6", "t7", "ret"); a.nop()
+        a.la("t6", SPEED); a.lw("t7", 0, "t6"); a.nop()
+        a.sll("t8", "t7", 4); a.addiu("t8", "t8", 395); a.li("t9", 790)
+        a.div("t8", "t9"); a.mflo("a1"); a.nop(); a.nop()   # a1 = s now (rounded)
+        a.blez("a1", "ret"); a.addu("a2", "a1", "zero")
+        a.beq("t3", "zero", "nup"); a.nop()
+        a.addiu("a2", "a2", 4)
+        a.label("nup")
+        a.beq("t4", "zero", "ndn"); a.nop()
+        a.addiu("a2", "a2", -4)
+        a.label("ndn")
+        a.slti("t8", "a2", HS_MIN)
+        a.beq("t8", "zero", "lo"); a.nop()
+        a.li("a2", HS_MIN)
+        a.label("lo")
+        a.slti("t8", "a2", HS_MAX + 1)
+        a.bne("t8", "zero", "hi"); a.nop()
+        a.li("a2", HS_MAX)
+        a.label("hi")
+        a.beq("a2", "a1", "ret"); a.nop()
+        a.li("t9", 790); a.mult("a2", "t9"); a.mflo("t8"); a.nop(); a.nop()
+        a.sra("t8", "t8", 4); a.sw("t8", 0, "t6")
+        # MOD row: (s - 16) / 4, 0 = OFF (x1.00)
+        a.addiu("t8", "a2", -HS_MIN); a.sra("t8", "t8", 2)
+        a.la("t9", st["hispeed"]); a.sb("t8", 0, "t9")
+        # look-ahead distance and the velocity ring
+        a.la("t6", LOOKAHEAD); a.lw("t5", 0, "t6"); a.nop()
+        scale(a, "t5"); a.sw("t5", 0, "t6")
+        a.la("t6", VEL_RING); a.li("t7", 8)
+        a.label("ring"); a.lw("t5", 0, "t6"); a.nop()
+        scale(a, "t5"); a.sw("t5", 0, "t6")
+        a.addiu("t7", "t7", -1)
+        a.bne("t7", "zero", "ring"); a.addiu("t6", "t6", 8)
+        # every live record
+        a.la("t6", NOTE_LIST); a.lw("t6", 0, "t6"); a.nop()
+        a.label("rec")
+        a.beq("t6", "zero", "ret"); a.nop()
+        a.lw("t5", 20, "t6"); a.nop()
+        scale(a, "t5"); a.sw("t5", 20, "t6")
+        a.lw("t6", 0, "t6"); a.beq("zero", "zero", "rec"); a.nop()
+        a.label("ret")
+        a.jr("ra"); a.nop()
+
+    c = p4._cave(live)
+    w = struct.unpack_from("<I", p4.exe, HS_LIVE_CALL - 0x80010000 + 0x800)[0]
+    if w != jal_word(HELD_FN):
+        raise RuntimeError(f"live hi-speed: 0x{HS_LIVE_CALL:08X} = 0x{w:08X}, expected jal 0x{HELD_FN:08X}")
+    p4.patches.append((HS_LIVE_CALL, jal_word(HELD_FN), jal_word(c), "mod: HI-SPEED during play (START + keys)"))
+    return {"mod_live_hispeed": c}

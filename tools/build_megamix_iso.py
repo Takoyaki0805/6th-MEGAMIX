@@ -253,14 +253,6 @@ def sprite_buf_patches(size: int) -> list[tuple[int, int, int, str]]:
     ]
 
 
-# Vanilla "hold START for 60 frames to quit the play" (0x8003D840..: non-EXPERT, play running
-# [0x800B0064] == 1) only runs when the game type [0x800A94B8] == 4 (set by 0x80035EA0). DIAGNOSTIC
-# --native-giveup drops that type check to see where the quit leads in the normal modes.
-NATIVE_GIVEUP_PATCHES = [
-    (0x8003D82C, 0x14620016, 0x00000000, "native give-up: no game-type check (bne v1, v0 -> nop)"),
-]
-
-
 RAM8MB_STACK_CNF = (b"STACK = 801FFF00", b"STACK = 807FFF00")
 RAM8MB_STACK_EXE = (0x801FFFF0, 0x807FFFF0)  # PS-X EXE header sp (+0x30)
 
@@ -1049,8 +1041,6 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--sprite-buf", type=lambda x: int(x, 0), default=None,
                     help="sprite-bank buffer size (default: 0x2C000 for a 2 MB --full-list build, else vanilla 0x3D400)")
-    ap.add_argument("--native-giveup", action="store_true",
-                    help="DIAGNOSTIC: enable the vanilla hold-START quit in every game type")
     ap.add_argument("--measure", action="store_true",
                     help="DIAGNOSTIC: record the heap low-water mark and the sprite-bank buffer high-water "
                          "in EXT (tools/phase4_measure.py; read back from a save state)")
@@ -1137,9 +1127,6 @@ def main(argv: list[str] | None = None) -> int:
         apply_checked_patches(exe, sp)
         patch_log += sp
         print(f"  sprite-bank buffer 0x{SPRITE_BUF_VANILLA:X} -> 0x{sprite_buf:X}")
-    if args.native_giveup:
-        apply_checked_patches(exe, NATIVE_GIVEUP_PATCHES)
-        patch_log += NATIVE_GIVEUP_PATCHES
     if args.ram8mb:
         apply_checked_patches(exe, RAM8MB_PATCHES)
         patch_log += RAM8MB_PATCHES

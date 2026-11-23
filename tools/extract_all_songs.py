@@ -225,6 +225,13 @@ def extract_4thmix(bin_path: Path) -> tuple[list[SongEntryInfo], int]:
                 sx = struct.unpack_from("<7i", out, 0x05796C + s1 * 28)
                 FOURTH_EXTRA_SETS_BY_BGA0.setdefault((sx[0], sx[5]), {})[kind] = (s1, s1 + 1)
 
+        # Per-chart parameters (RAM 0x8006868C, read by the select / play code): row = 28-byte slot // 2,
+        # 40 B per row = 1P half + 2P half of 20 B: +4 u8 level (stars), +14 u16 keysound volume,
+        # +16 u16 BGM volume (the 6th song entry's unk1 / unk2).
+        def slot_params(slot: int) -> tuple[int, int, int]:
+            o = 0x05868C + (slot // 2) * 40 + (slot % 2) * 20
+            return out[o + 4] & 0x0F, *struct.unpack_from("<2H", out, o + 14)
+
         matched_extra: set[tuple[int, int]] = set()
         ui_cnt = struct.unpack_from("<H", out, 0x05994C)[0]
         for i in range(ui_cnt):
@@ -248,6 +255,7 @@ def extract_4thmix(bin_path: Path) -> tuple[list[SongEntryInfo], int]:
                     if 0 <= mch_id < len(mch_table):
                         mch_stream = mch_table[mch_id]
                     bpm = _read_chart_bpm(img, bmf.lba, 10000, ch_idx)
+                st, v1, v2 = slot_params(slot)
                 charts.append(
                     ChartSlotInfo(
                         label=p_lbl,
@@ -255,6 +263,9 @@ def extract_4thmix(bin_path: Path) -> tuple[list[SongEntryInfo], int]:
                         ks_hdr_idx=ks_hdr,
                         ks_body_idx=ks_body,
                         chart_idx=ch_idx,
+                        stars=st,
+                        unk1=v1,
+                        unk2=v2,
                     )
                 )
 
@@ -270,8 +281,9 @@ def extract_4thmix(bin_path: Path) -> tuple[list[SongEntryInfo], int]:
                 lbl = "_N" if kind == "easy" else "_A"
                 for side, sl in (("1P", s1), ("2P", s2)):
                     b0x, _b1, _b2, ch_x, kh_x, kb_x, m_x = struct.unpack_from("<7i", out, 0x05796C + sl * 28)
+                    st, v1, v2 = slot_params(sl)
                     charts.append(ChartSlotInfo(label=side + lbl, mch_id=m_x, ks_hdr_idx=kh_x,
-                                                ks_body_idx=kb_x, chart_idx=ch_x))
+                                                ks_body_idx=kb_x, chart_idx=ch_x, stars=st, unk1=v1, unk2=v2))
             charts.sort(key=lambda c: ("NHA".index(c.label[-1]), c.label[:2]))
 
             songs.append(

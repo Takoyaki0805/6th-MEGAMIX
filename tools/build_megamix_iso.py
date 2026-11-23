@@ -869,7 +869,7 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
     """Relocate the song table into EXT with every legacy song appended (ids 67..) and apply the
     Phase 4 select-path widening (tools/phase4_songs.py)."""
     from phase4_caves import Bank2
-    from phase4_mod import alloc_mod_settings, build_gauge, build_lane_cover, build_live_hispeed, build_list_filter, build_mod_menu, build_play_options, mod_rows, n_slots, work_bytes
+    from phase4_mod import alloc_mod_settings, build_gauge, build_lane_cover, build_list_filter, build_mod_menu, build_play_options, mod_rows, n_slots, work_bytes
     from phase4_songs import FIRST_LEGACY, LABEL_GROUPS, Phase4
 
     bank2 = Bank2(bank2_epd)
@@ -964,7 +964,6 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
     mod.update(build_play_options(p4, save.get("save_buf"), sran_diag, sran_ident))
     mod.update(build_gauge(p4))
     mod.update(build_lane_cover(p4))
-    mod.update(build_live_hispeed(p4))
     if measure:
         from phase4_measure import build_measure
         mod.update(build_measure(p4))

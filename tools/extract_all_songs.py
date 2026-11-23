@@ -302,6 +302,28 @@ def extract_4thmix(bin_path: Path) -> tuple[list[SongEntryInfo], int]:
                     bmdata_toc_sector=10000,
                 )
             )
+        # The disc-change bonus songs (sid 24..33) have level 0 in the table above; their levels live
+        # in the "append mode" song table that the 2nd / 3rd / GOTTA engine reads from this disc
+        # (SYSDATA.PAK[0], early-gen layout: 48-byte slot +8 = level). Match by title; a genre
+        # ending in "(another)" carries the ANOTHER charts.
+        sysf = files["SYSDATA.PAK"]
+        stoc = img.read_form1_sector(sysf.lba)
+        so, sz = struct.unpack_from("<2I", stoc, 8)
+        raw = b"".join(img.read_form1_sector(sysf.lba + so + k) for k in range((sz + 2047) // 2048))[:sz]
+        append_lv: dict[tuple[str, str], int] = {}
+        for i in range(struct.unpack_from("<H", raw, 0x1368)[0]):
+            c = raw[0x136A + i * 138 : 0x136A + (i + 1) * 138]
+            pid = struct.unpack_from("<H", c, 0)[0]
+            genre, title, _artist = _clean_multiline(c[2:136])
+            kind = "A" if genre.lower().endswith("(another)") else "N"
+            for p, side in ((0, "1P"), (1, "2P")):
+                lv = raw[0x168 + (pid * 2 + p) * 48 + 8] & 0x0F
+                if lv:
+                    append_lv[(title, side + "_" + kind)] = lv
+        for s in songs:
+            for c in s.charts:
+                if not c.stars:
+                    c.stars = append_lv.get((s.title, c.label), 0)
         if matched_extra != set(FOURTH_EXTRA_SETS_BY_BGA0):
             raise RuntimeError(f"4thMIX extra difficulty sets without UI song: "
                                f"{sorted(set(FOURTH_EXTRA_SETS_BY_BGA0) - matched_extra)}")

@@ -79,7 +79,7 @@ DEFAULT_SOURCE_DIR = SOURCE_DIR
 DEFAULT_MANIFEST = ROOT_DIR / "docs" / "master_song_manifest.json"
 DEFAULT_OUT_DIR = ROOT_DIR / "work" / "master"
 DEFAULT_CACHE_DIR = ROOT_DIR / "work" / "cache" / "xa"
-DEFAULT_PREFIX = "11_MEGAMIX_MASTER"
+DEFAULT_PREFIX = "MEGAMIX"
 XA_CACHE_VERSION = "v1"
 
 DISC_FILES: dict[str, str] = {
@@ -1026,8 +1026,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument(
-        "--smoke", default="auto",
-        help="'auto' (default: swap representative legacy songs into the first native slots), "
+        "--smoke", default=None,
+        help="'none' (default with the full list), 'auto' (default with --no-full-list: swap "
+             "representative legacy songs into the first native slots), "
              "'none' (vanilla 62-song list, all 292 songs only on disc), or 'A0=GID,...' (e.g. '4=5,5=120').",
     )
     ap.add_argument(
@@ -1042,9 +1043,11 @@ def main(argv: list[str] | None = None) -> int:
              "by making the unlock-bit test 0x8003581C always return 1.",
     )
     ap.add_argument(
-        "--full-list", action="store_true",
-        help="Phase 4: every song in one select list (song ids 67.. for legacy songs; needs --smoke none).",
+        "--full-list", action="store_true", default=True,
+        help="every song in one select list (default; song ids 67.. for legacy songs; needs --smoke none).",
     )
+    ap.add_argument("--no-full-list", dest="full_list", action="store_false",
+                    help="DEVELOPMENT: keep the vanilla 62-song list (Phase 3 smoke builds)")
     ap.add_argument(
         "--ram8mb", action="store_true",
         help="Raise the heap top to 0x807FFFFC (DuckStation 'Enable 8MB RAM' required; crashes on 2 MB).",
@@ -1062,6 +1065,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="--full-list memory card save: 0 vanilla, 1 name/title, 2 + 4 blocks/size, 3 + legacy scores")
     ap.add_argument("--alias", default="", help="--full-list diagnostics: 'A0=GID:tmpl|own,...'")
     args = ap.parse_args(argv)
+    if args.smoke is None:
+        args.smoke = "none" if args.full_list else "auto"
 
     t_all = time.perf_counter()
     from source_discs import present_discs

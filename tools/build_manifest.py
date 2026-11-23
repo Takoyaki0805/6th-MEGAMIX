@@ -571,6 +571,13 @@ def _resolve_pending_another(kept_songs: list[dict], merge_log: list[str]) -> li
                 r["charts"].extend(pend["charts"])
                 merge_log.append(f"[hidden-another] {r['disc_id']} st[{pend['struct']}] -> '{r['title']}' ANOTHER slot")
             elif charts_equivalent(cur, p1):
+                # Keep the dropped duplicate's level where the kept ANOTHER has none (BEST HITS stores 0
+                # for most hidden ANOTHERs; 5thMIX's copy of DEEP IN YOU's has it).
+                for c in r["charts"]:
+                    if c["label"].endswith("_A") and not c.get("stars"):
+                        side = next((p for p in pend["charts"] if p["label"] == c["label"]), None)
+                        if side and side.get("stars"):
+                            c["stars"] = side["stars"]
                 merge_log.append(
                     f"[hidden-another-dup] {r['disc_id']} st[{pend['struct']}] '{r['title']}': equivalent to existing "
                     f"ANOTHER ({cur['chart_source_disc']}[{cur['chart_idx']}], sha1 {cur['chart_info']['sha1']}) -> dropped"

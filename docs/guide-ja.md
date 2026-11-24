@@ -93,9 +93,20 @@ GitHub のページの **Releases** から最新版の「Source code (zip)」を
 - 持っているディスクのうち一部だけを使いたいときは、`--discs 2ndmix,5thmix` のように指定できます（名前は [README](../README.md) の表の `disc_id`）。6thMIX + CORE REMIX は常に使います。
 - 出力先を変えたいときは `--out-dir "D:\MEGAMIX"`、ファイル名を変えたいときは `--prefix 名前` を付けます。
 
+### CD-R 版を作る（実機向け）
+通常のイメージは約 100 分の容量が必要で、CD-R には収まりません。CD-R に焼きたいときは、BGM をすべてモノラルにした版を作ります。
+```bat
+py tools\build_cdr.py
+```
+- `work\master\MEGAMIX_CDR.cue` ができます。12 枚そろっていると約 315,000 セクタ（約 740 MB）で、74 分の CD-R に収まります。
+- 曲・譜面・キー音・BGA はすべて入っています。違うのは BGM がモノラルになることだけです。
+- `--discs` / `--out-dir` / `--prefix` は通常のビルドと同じように使えます。
+- 焼くときは `.cue` を開き、RAW（MODE2/2352）・ディスクアットワンスで書き込んでください（ImgBurn など）。
+- 実機で CD-R を起動するには、本体側に別の起動手段が必要です。実機での動作はまだ確認していません。
+
 ## 6. 遊ぶ
 
-1. DuckStation で `MEGAMIX.cue` を開きます（「ファイルを起動」など）。
+1. DuckStation で `MEGAMIX.cue`（CD-R 版は `MEGAMIX_CDR.cue`）を開きます（「ファイルを起動」など）。
 2. 8MB RAM の設定は要りません。標準の 2MB のまま動きます。
 
 ### メモリーカード
@@ -127,7 +138,7 @@ GitHub のページの **Releases** から最新版の「Source code (zip)」を
 | `not one of the supported pressings` | 対応していない版か、吸い出しの不良です。別の吸い出しで試してください。 |
 | `not a raw 2352-byte/sector PS1 data image` | `.bin` ではない、または ISO（2048 バイト/セクタ）や音楽トラックのファイルです。 |
 | `6thMIX + CORE REMIX ... is required` | 6thMIX + CORE REMIX のイメージが見つかっていません。 |
-| CD-R に焼けない | イメージは約 100 分（450,000 セクタ）の容量を前提にしているので、一般的な 80 分の CD-R には収まりません。それでも実機で試したい人向けに、BGM をモノラルにして 74 分の CD-R に収めた実験版が [`cdr` ブランチ](https://github.com/Takoyaki0805/6th-MEGAMIX/tree/cdr)にあります（実機では確認していません）。 |
+| CD-R に焼けない | 通常のイメージは約 100 分（450,000 セクタ）の容量を前提にしているので、CD-R には収まりません。[CD-R 版](#cd-r-版を作る実機向け)を作ってください。 |
 | 一部の譜面の難易度表示がおかしい | BEST HITS の隠し ANOTHER など、元のディスクにもレベルが設定されていない譜面があります。 |
 
 不具合は GitHub の Issues にお願いします（[README](../README.md) の「Reporting bugs」を参照）。イメージや、ゲームのデータを含むファイル（ステートセーブ・メモリーカード）は添付しないでください。

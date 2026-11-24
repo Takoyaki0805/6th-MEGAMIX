@@ -20,7 +20,7 @@ A builder and patcher that merges **every song of all twelve PS1 5-key beatmania
 | Discs | All 12: 2ndMIX, Yebisu MIX, 3rdMIX, GOTTAMIX, 4thMIX, 5thMIX, BEST HITS, GOTTAMIX2, ClubMIX, featuring DREAMS COME TRUE, THE SOUND OF TOKYO, 6thMIX + CORE REMIX |
 | Songs | **299** (62 from 6th + 237 from the older discs), including hidden ANOTHERs, BEST HITS-only ANOTHERs and charts the original menus never showed |
 | Content | Charts, keysounds, BGA (all three layers) and 2P-side audio. Songs that appear on several discs are merged by comparing the charts, so nothing is lost |
-| Size | 448,023 / 450,000 sectors (one CD image) |
+| Size | 448,023 / 450,000 sectors (one CD image). A **CD-R version** with mono music is 315,047 sectors and fits on a 74-minute CD-R |
 | Memory | **Runs on the standard 2 MB RAM** (no 8 MB emulator setting needed) |
 | Song select | Every song in one list, sortable by mix and filterable by mix |
 | Scores | Scores of the older discs' songs are saved to the memory card too (a separate 4-block file; the original 6th save is untouched) |
@@ -84,11 +84,19 @@ See the [user guide](docs/guide-en.md) for step-by-step instructions and trouble
 
 Scores and settings go to a separate 4-block file (`BISLPM-87012-MEG`), not the original 6th save. Back up your memory card (the emulator's memory card file) before you play. If you rebuild with a different set of discs, the older discs' scores don't carry over; on the same memory card they may disappear or move to other songs. Use one memory card per disc set.
 
+### CD-R version (for real hardware)
+The regular image doesn't fit on a CD-R. To burn one, build the version with all music in mono:
+```sh
+python tools/build_cdr.py
+```
+- This writes `work/master/MEGAMIX_CDR.cue`: about 315,000 sectors (about 740 MB) with all 12 discs, which fits on a 74-minute CD-R.
+- Every song, chart, keysound and BGA is included; only the music becomes mono. `--discs`, `--out-dir` and `--prefix` work as in the regular build.
+- Burn the `.cue` as a raw MODE2/2352 image, disc-at-once.
+
 ### Compatibility notes
 - Tested only in **DuckStation**. Not tested on real hardware.
-- The image is sized for about 100 minutes (450,000 sectors), so it doesn't fit on a standard 80-minute CD-R.
-  For the adventurous, the [`cdr` branch](https://github.com/Takoyaki0805/6th-MEGAMIX/tree/cdr) has an experimental build with mono music that fits on a 74-minute CD-R (not tested on real hardware).
-- To fit on one disc, the music is converted to 18.9 kHz (293 streams stereo, 140 mono).
+- The regular image is sized for about 100 minutes (450,000 sectors), so it doesn't fit on a standard 80-minute CD-R (use the CD-R version above).
+- To fit on one disc, the music is converted to 18.9 kHz (regular image: 293 streams stereo, 140 mono; CD-R version: all 433 mono).
 - Some charts (such as BEST HITS's hidden ANOTHERs) have no level on the original discs, so their difficulty isn't shown correctly.
 
 ---
@@ -106,6 +114,7 @@ Scores and settings go to a separate 4-block file (`BISLPM-87012-MEG`), not the 
 | File | Role |
 |---|---|
 | [tools/build_megamix_iso.py](tools/build_megamix_iso.py) | Builds the image (entry point) |
+| [tools/build_cdr.py](tools/build_cdr.py) | Builds the CD-R version (all music mono, fits a 74-minute CD-R) |
 | [tools/source_discs.py](tools/source_discs.py) | Finds and identifies the source disc images |
 | [tools/extract_all_songs.py](tools/extract_all_songs.py) / [tools/build_manifest.py](tools/build_manifest.py) | Extract songs and assets from the 12 discs, merge duplicates and write the song list |
 | [tools/phase4_songs.py](tools/phase4_songs.py) | Lifts the song limit, one song list for every song, score saving |

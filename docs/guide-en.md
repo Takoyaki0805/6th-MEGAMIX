@@ -93,9 +93,20 @@ Notes:
 - To use only some of your discs, add for example `--discs 2ndmix,5thmix`. The names are the `disc_id`s in the [README](../README.md) table. 6thMIX + CORE REMIX is always used.
 - To change where the image is written, add `--out-dir "D:\MEGAMIX"`. To change its file name, add `--prefix NAME`.
 
+### Build the CD-R version (for real hardware)
+The regular image needs about 100 minutes of disc space, so it doesn't fit on a CD-R. To burn a CD-R, build the version with all music in mono:
+```bat
+py tools\build_cdr.py
+```
+- This writes `work\master\MEGAMIX_CDR.cue`. With all 12 discs it is about 315,000 sectors (about 740 MB) and fits on a 74-minute CD-R.
+- Every song, chart, keysound and BGA is included. The only difference is that the music is mono.
+- `--discs`, `--out-dir` and `--prefix` work the same way as in the regular build.
+- To burn it, open the `.cue` and write it as a raw image (MODE2/2352), disc-at-once (for example with ImgBurn).
+- Booting a CD-R on a real console needs a separate boot method on the console side. It hasn't been tested on real hardware yet.
+
 ## 6. Play
 
-1. Open `MEGAMIX.cue` in DuckStation (for example with "Start File").
+1. Open `MEGAMIX.cue` (or `MEGAMIX_CDR.cue` for the CD-R version) in DuckStation (for example with "Start File").
 2. You don't need the 8 MB RAM setting. The image runs on the standard 2 MB.
 
 ### Memory card
@@ -127,7 +138,7 @@ On the song select screen, press SELECT to open OPTION, then press **START** to 
 | `not one of the supported pressings` | This is a release the tool doesn't support, or a bad rip. Try another rip. |
 | `not a raw 2352-byte/sector PS1 data image` | The file isn't a raw `.bin`. It may be an ISO (2048 bytes per sector) or an audio track. |
 | `6thMIX + CORE REMIX ... is required` | The 6thMIX + CORE REMIX image wasn't found. |
-| It won't fit on a CD-R | The image needs about 100 minutes (450,000 sectors), so it doesn't fit on a standard 80-minute CD-R. If you want to try real hardware anyway, the [`cdr` branch](https://github.com/Takoyaki0805/6th-MEGAMIX/tree/cdr) has an experimental build with mono music that fits on a 74-minute CD-R (not tested on real hardware). |
+| It won't fit on a CD-R | The regular image needs about 100 minutes (450,000 sectors), so it doesn't fit on a CD-R. Build the [CD-R version](#build-the-cd-r-version-for-real-hardware) instead. |
 | Some charts show the wrong difficulty | Some charts, such as BEST HITS's hidden ANOTHERs, have no level on the original discs either. |
 
 Please report bugs in the GitHub Issues (see "Reporting bugs" in the [README](../README.md)). Don't attach disc images or files that contain game data, such as save states or memory cards.

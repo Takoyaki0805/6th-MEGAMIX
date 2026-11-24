@@ -127,7 +127,7 @@ On the song select screen, press SELECT to open OPTION, then press **START** to 
 | `not one of the supported pressings` | This is a release the tool doesn't support, or a bad rip. Try another rip. |
 | `not a raw 2352-byte/sector PS1 data image` | The file isn't a raw `.bin`. It may be an ISO (2048 bytes per sector) or an audio track. |
 | `6thMIX + CORE REMIX ... is required` | The 6thMIX + CORE REMIX image wasn't found. |
-| It won't fit on a CD-R | The image needs about 100 minutes (450,000 sectors), so it doesn't fit on a standard 80-minute CD-R. It hasn't been tested on real hardware. |
+| It won't fit on a CD-R | The image needs about 100 minutes (450,000 sectors), so it doesn't fit on a standard 80-minute CD-R. If you want to try real hardware anyway, the [`cdr` branch](https://github.com/Takoyaki0805/6th-MEGAMIX/tree/cdr) has an experimental build with mono music that fits on a 74-minute CD-R (not tested on real hardware). |
 | Some charts show the wrong difficulty | Some charts, such as BEST HITS's hidden ANOTHERs, have no level on the original discs either. |
 
 Please report bugs in the GitHub Issues (see "Reporting bugs" in the [README](../README.md)). Don't attach disc images or files that contain game data, such as save states or memory cards.

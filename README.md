@@ -87,6 +87,7 @@ Scores and settings go to a separate 4-block file (`BISLPM-87012-MEG`), not the 
 ### Compatibility notes
 - Tested only in **DuckStation**. Not tested on real hardware.
 - The image is sized for about 100 minutes (450,000 sectors), so it doesn't fit on a standard 80-minute CD-R.
+  For the adventurous, the [`cdr` branch](https://github.com/Takoyaki0805/6th-MEGAMIX/tree/cdr) has an experimental build with mono music that fits on a 74-minute CD-R (not tested on real hardware).
 - To fit on one disc, the music is converted to 18.9 kHz (293 streams stereo, 140 mono).
 - Some charts (such as BEST HITS's hidden ANOTHERs) have no level on the original discs, so their difficulty isn't shown correctly.
 

@@ -127,7 +127,7 @@ GitHub のページの **Releases** から最新版の「Source code (zip)」を
 | `not one of the supported pressings` | 対応していない版か、吸い出しの不良です。別の吸い出しで試してください。 |
 | `not a raw 2352-byte/sector PS1 data image` | `.bin` ではない、または ISO（2048 バイト/セクタ）や音楽トラックのファイルです。 |
 | `6thMIX + CORE REMIX ... is required` | 6thMIX + CORE REMIX のイメージが見つかっていません。 |
-| CD-R に焼けない | イメージは約 100 分（450,000 セクタ）の容量を前提にしているので、一般的な 80 分の CD-R には収まりません。実機では確認していません。 |
+| CD-R に焼けない | イメージは約 100 分（450,000 セクタ）の容量を前提にしているので、一般的な 80 分の CD-R には収まりません。それでも実機で試したい人向けに、BGM をモノラルにして 74 分の CD-R に収めた実験版が [`cdr` ブランチ](https://github.com/Takoyaki0805/6th-MEGAMIX/tree/cdr)にあります（実機では確認していません）。 |
 | 一部の譜面の難易度表示がおかしい | BEST HITS の隠し ANOTHER など、元のディスクにもレベルが設定されていない譜面があります。 |
 
 不具合は GitHub の Issues にお願いします（[README](../README.md) の「Reporting bugs」を参照）。イメージや、ゲームのデータを含むファイル（ステートセーブ・メモリーカード）は添付しないでください。

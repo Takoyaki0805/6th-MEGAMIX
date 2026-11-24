@@ -996,6 +996,7 @@ SORT_MODE = 0x80076684
 STAGE_ROWS_TBL = 0x80077BD8
 RANDOM_SONG = 66
 LEGACY0 = 67
+LIST_ROWS = 12  # row sprites per select list (work +36 / +84, created hidden at 0x8001E0A0)
 
 
 def build_list_filter(p4, rank_tbl: int, n_tags: int) -> dict:
@@ -1093,6 +1094,16 @@ def build_list_filter(p4, rank_tbl: int, n_tags: int) -> dict:
         a.la("t0", SORT_MODE); a.lw("a0", 0, "t0")
         a.la("t5", sav); a.lw("a1", 8, "t5")
         a.jal(SORT_FN); a.nop()
+        # The row drawer 0x8001BFCC (every frame) only un-hides the first min(count, 12) rows and never
+        # hides the rest: vanilla's list never shrinks on screen. Hide all 12 rows (sprites +36 / +84,
+        # halfword +8 = 1 hidden) so a shorter list does not keep stale rows.
+        a.la("t0", WORK_PTR); a.lw("t0", 0, "t0")
+        a.addiu("t1", "zero", LIST_ROWS); a.addiu("t2", "zero", 1)
+        a.label("hide")
+        a.lw("t3", 36, "t0"); a.lw("t4", 84, "t0"); a.nop()
+        a.sh("t2", 8, "t3"); a.sh("t2", 8, "t4")
+        a.addiu("t1", "t1", -1)
+        a.bne("t1", "zero", "hide"); a.addiu("t0", "t0", 4)
         a.la("t5", sav); a.lw("ra", 12, "t5"); a.nop()
         a.jr("ra"); a.nop()
 

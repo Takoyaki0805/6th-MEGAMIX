@@ -4,6 +4,9 @@ A builder and patcher that merges **every song of all twelve PS1 5-key beatmania
 
 **User guide: [English](docs/guide-en.md) / [日本語](docs/guide-ja.md)**
 
+> [!WARNING]
+> **This is the `cdr` branch: an experimental build for the adventurous who want to boot it on a real PS1.** It adds `tools/build_cdr.py`, which makes an image with mono music that fits on a 74-minute CD-R. It has not been tested on real hardware. For the regular build, use the [`main` branch](https://github.com/Takoyaki0805/6th-MEGAMIX/tree/main).
+
 > [!IMPORTANT]
 > - This is an unofficial fan project. It is not affiliated with or endorsed by KONAMI / BEMANI.
 > - This repository contains **no game data**: no disc images, audio, graphics, charts or executables. The tool builds the image on your PC from disc images you supply.
@@ -84,7 +87,7 @@ See the [user guide](docs/guide-en.md) for step-by-step instructions and trouble
 
 Scores and settings go to a separate 4-block file (`BISLPM-87012-MEG`), not the original 6th save. Back up your memory card (the emulator's memory card file) before you play. If you rebuild with a different set of discs, the older discs' scores don't carry over; on the same memory card they may disappear or move to other songs. Use one memory card per disc set.
 
-### CD-R version (for real hardware)
+### CD-R version (experimental, for real hardware)
 The regular image doesn't fit on a CD-R. To burn one, build the version with all music in mono:
 ```sh
 python tools/build_cdr.py
@@ -92,6 +95,7 @@ python tools/build_cdr.py
 - This writes `work/master/MEGAMIX_CDR.cue`: about 315,000 sectors (about 740 MB) with all 12 discs, which fits on a 74-minute CD-R.
 - Every song, chart, keysound and BGA is included; only the music becomes mono. `--discs`, `--out-dir` and `--prefix` work as in the regular build.
 - Burn the `.cue` as a raw MODE2/2352 image, disc-at-once.
+- Booting a CD-R on a real console needs a boot method on the console side. **Not tested on real hardware: try it at your own risk.**
 
 ### Compatibility notes
 - Tested only in **DuckStation**. Not tested on real hardware.

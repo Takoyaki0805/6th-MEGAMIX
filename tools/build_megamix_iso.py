@@ -56,6 +56,7 @@ from bga_converter import (  # noqa: E402
     validate_6th_bga1,
     validate_6th_bga2,
 )
+from difficulty_layout import check as check_layout, faithful_slots, star_override  # noqa: E402
 from konami_lzss import bga0_unpacked_size  # noqa: E402
 from phase4_caves import build_label_caves  # noqa: E402
 from psx_edc_ecc import (  # noqa: E402
@@ -679,7 +680,8 @@ def build_smoke_plan(
     return plan
 
 
-def fill_song_record(rec: bytearray, s: dict, id_map: dict[int, int] | None, bga_mode: str = "own"):
+def fill_song_record(rec: bytearray, s: dict, id_map: dict[int, int] | None, bga_mode: str = "own",
+                     faithful: bool = False):
     """Write BGA / BPM / 6 chart slots / stars of manifest song `s` into a 136-byte song entry.
 
     `id_map` maps manifest `new_mch_id` -> MCH table id (None = identity, Phase 4 full table).
@@ -693,22 +695,25 @@ def fill_song_record(rec: bytearray, s: dict, id_map: dict[int, int] | None, bga
         bga = [bga[0], native_bga[1], -1]
     struct.pack_into("<3i", rec, 0x00, *bga)
     struct.pack_into("<H", rec, 0x1E, max(1, min(999, int(s["bpm"]))))
-    by = {c["label"]: c for c in s["charts"]}
-    # Fill missing difficulties the same way as the Phase 2 PoCs (N doubles as H; 1P <-> 2P)
-    eff = {}
-    for lab in SLOT_LABELS:
-        c = by.get(lab)
-        if c is None and lab == "1P_N":
-            c = by.get("2P_N")  # 2P-only songs: unmodified 2P chart mirrored (no 1P notes)
-        if c is None and lab.endswith("_H"):
-            c = by.get(lab[:3] + "N") or (by.get("2P_H") or by.get("2P_N") if lab == "1P_H" else None)
-        if c is None and lab == "2P_N":
-            c = by.get("1P_N")
-        if c is None and lab == "2P_H":
-            c = by.get("2P_N") or by.get("1P_H") or by.get("1P_N")
-        if c is None and lab == "2P_A":
-            c = None if "1P_A" not in by else (by.get("2P_A") or by["1P_A"])
-        eff[lab] = c
+    if faithful:
+        eff = faithful_slots(s)
+    else:
+        # Fill missing difficulties the same way as the Phase 2 PoCs (N doubles as H; 1P <-> 2P)
+        by = {c["label"]: c for c in s["charts"]}
+        eff = {}
+        for lab in SLOT_LABELS:
+            c = by.get(lab)
+            if c is None and lab == "1P_N":
+                c = by.get("2P_N")  # 2P-only songs: unmodified 2P chart mirrored (no 1P notes)
+            if c is None and lab.endswith("_H"):
+                c = by.get(lab[:3] + "N") or (by.get("2P_H") or by.get("2P_N") if lab == "1P_H" else None)
+            if c is None and lab == "2P_N":
+                c = by.get("1P_N")
+            if c is None and lab == "2P_H":
+                c = by.get("2P_N") or by.get("1P_H") or by.get("1P_N")
+            if c is None and lab == "2P_A":
+                c = None if "1P_A" not in by else (by.get("2P_A") or by["1P_A"])
+            eff[lab] = c
     for i, lab in enumerate(SLOT_LABELS):
         c = eff[lab]
         if c is None:
@@ -725,7 +730,9 @@ def fill_song_record(rec: bytearray, s: dict, id_map: dict[int, int] | None, bga
     stars = []
     for lab in ("1P_N", "1P_H", "1P_A"):
         c = eff[lab]
-        stars.append(0 if c is None else max(1, min(8, int(c["stars"]) or 1)))
+        stars.append(0 if c is None else max(1, min(9, int(c["stars"]) or 1)))
+    if faithful:  # levels the disc does not store (4thMIX), from RemyWiki
+        stars = [v if c and v else st for st, v, c in zip(stars, star_override(s), (eff["1P_N"], eff["1P_H"], eff["1P_A"]))]
     rec[0x22], rec[0x23], rec[0x24] = stars
     return bga, eff, stars
 
@@ -860,12 +867,15 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
                     aliases: list[tuple[int, int, str]] = (), save_stage: int = 3, sran_diag: bool = False,
                     sran_ident: bool = False, selbgm_table: list[int] | None = None,
                     selbgm_values: list[str] | None = None,
-                    measure: bool = False) -> dict:
+                    measure: bool = False, discs: set[str] | None = None) -> dict:
     """Relocate the song table into EXT with every legacy song appended (ids 67..) and apply the
-    Phase 4 select-path widening (tools/phase4_songs.py)."""
+    Phase 4 select-path widening (tools/phase4_songs.py).
+
+    `discs` = the source discs of this build (None = all 12). SURVIVAL is built only from all 12."""
+    all_discs = discs is None or set(DISC_FILES) <= discs
     from phase4_caves import Bank2
-    from phase4_mod import alloc_mod_settings, build_gauge, build_lane_cover, build_list_filter, build_mod_menu, build_play_options, mod_rows, n_slots, work_bytes
-    from phase4_songs import FIRST_LEGACY, LABEL_GROUPS, Phase4
+    from phase4_mod import HUD_SLOTS, alloc_mod_settings, build_gauge, build_lane_cover, build_list_filter, build_live, build_mod_menu, build_play_options, mod_rows, n_slots, work_bytes
+    from phase4_songs import FIRST_LEGACY, LABEL_GROUPS, RANDOM_ID, Phase4
 
     bank2 = Bank2(bank2_epd)
     ok = (bank2.chars | {" "}) & FONT8_OK
@@ -908,10 +918,11 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
         struct.pack_into("<I", rec, 0x18, cstr(text(f"{DISC_TAGS[s['disc_id']]} - {s['genre']}", maxc["genre"])))
         struct.pack_into("<h", rec, 0x20, LEGACY_BANNER_FRAME)
         artist_ptrs.append(cstr(text(s.get("artist", "") or "-", maxc["artist"])))
-        fill_song_record(rec, s, None)
+        fill_song_record(rec, s, None, faithful=True)  # original N/H/A layout (difficulty_layout)
         recs.append(bytes(rec))
         ids[s["global_song_id"]] = sid
     mch_tab = b"".join(struct.pack("<5I", *mch_rows[i]) for i in range(len(mch_rows)))
+    check_layout(songs, None if all_discs else discs)
     p4 = Phase4(bytes(exe), ext, n_ids)
     song_base, mch_base = p4.relocate_tables(native + b"".join(recs), mch_tab)
     p4.candidate_list()
@@ -925,6 +936,7 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
     alloc_mod_settings(p4, rows)
     work_size = p4.select_work(work_bytes(rows))
     p4.random_pool()
+    p4.diff_mask()
     records_size = p4.records_list()
     score_tb = p4.score_table()
     save = (p4.card_save(score_tb, 2 * 3 * len(legacy) * 12, save_stage, (p4.mod_settings_base, len(rows)))
@@ -935,6 +947,21 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
              else 0 for i in range(FIRST_LEGACY)]
     ranks += [list(disc_tags).index(s["disc_id"]) for s in legacy]
     version_tbl = p4.version_sort(bytes(ranks))
+    # SURVIVAL (main menu DISC CHANGE): every song once in release order (the version sort), each on
+    # its lowest difficulty that has a chart (single play slots), except the 2P-side songs of the
+    # 2ndMIX / 4thMIX 1P / 2P pairs. Only with all 12 discs; otherwise DISC CHANGE stays as it is.
+    survival = {}
+    if all_discs:
+        from phase4_survival import build_survival
+        song_tab = native + b"".join(recs)
+        side_2p = {ids[s["global_song_id"]] for s in legacy if s.get("split_side") == "2P"}
+        surv = []
+        for sid in sorted((i for i in range(4, n_ids) if i != RANDOM_ID and i not in side_2p),
+                          key=lambda i: (ranks[i], i)):
+            o = sid * SONG_ENTRY_SIZE
+            diff = next(d for d in range(3) if struct.unpack_from("<H", song_tab, o + 0x3E + 14 * d)[0] != 0xFFFF)
+            surv.append((sid, diff))
+        survival = build_survival(p4, surv)
     params = {}
     for name, off in (("title", 0x2E), ("artist", 0x14), ("genre", 0x16)):
         fr = struct.unpack_from("<h", tmpl, off)[0]
@@ -943,7 +970,8 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
         right = min(xs) < 0
         params[name] = (tp[0][2], struct.unpack_from("<h", tp[0], 10)[0], int(right), max(xs) + 9 if right else min(xs))
     tags = list(disc_tags.values())
-    p4.labels(bank2, params, artist_ptrs, extra_slots=n_slots(rows) + len(tags) + 1)
+    n_extra = n_slots(rows) + len(tags) + 1  # MOD rows, RECORDS tags, select logo; then the LIVE numbers
+    p4.labels(bank2, params, artist_ptrs, extra_slots=n_extra + HUD_SLOTS)
     filt = build_list_filter(p4, version_tbl, len(disc_tags))
     if selbgm_table:
         from phase4_selbgm import build_select_bgm
@@ -962,7 +990,10 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
                                   p4.extra_frame0 + n_slots(rows) + len(tags)))
     mod.update(build_play_options(p4, save.get("save_buf"), sran_diag, sran_ident))
     mod.update(build_gauge(p4))
-    mod.update(build_lane_cover(p4))
+    cover = build_lane_cover(p4)
+    mod.update(cover)
+    mod.update(build_live(p4, cover, {"frame0": p4.extra_frame0 + n_extra, "bufs": p4.extra_bufs[n_extra:],
+                                      "clut": params["title"][0]}))
     if measure:
         from phase4_measure import build_measure
         mod.update(build_measure(p4))
@@ -970,7 +1001,7 @@ def build_full_list(exe: bytearray, ext: ExtArena, manifest: dict, mch_rows: dic
         exe[_ram_off(ram): _ram_off(ram) + len(data)] = data
     return {"patches": p4.patches, "song_base": song_base, "mch_base": mch_base, "n_ids": n_ids,
             "ids": ids, "work_size": work_size, "score_table_legacy": score_tb, "cand": p4.cand,
-            "played": p4.pl, "bss_used": p4.bss.used, **save, "version_rank": version_tbl, "label_params": params, "records_work_size": records_size, **p4.label_info, **mod}
+            "played": p4.pl, "bss_used": p4.bss.used, **save, "version_rank": version_tbl, "label_params": params, "records_work_size": records_size, **p4.label_info, **mod, **survival}
 
 
 # --------------------------------------------------------------------------------------
@@ -1119,7 +1150,13 @@ def main(argv: list[str] | None = None) -> int:
         from phase4_selbgm import append_pak, build_hybrids
         sb_entries, selbgm_table, sb_notes, selbgm_values = build_hybrids(
             base_img, {d: str(x.path) for d, x in discs.items()})
-        sys6_new = append_pak(base_img.read_file_form1(sys6)[:sys6.size], sb_entries)
+        sys6_raw0 = base_img.read_file_form1(sys6)[:sys6.size]
+        if set(DISC_FILES) <= have:   # SURVIVAL (all 12 discs): its logo from 5thMIX on DISC CHANGE
+            from phase4_survival_logo import SRC_ENTRY, SRC_TOC, patch_sys6th
+            from phase4_selbgm import read_pak
+            sys6_raw0 = patch_sys6th(sys6_raw0, read_pak(discs["5thmix"].open(), "SYSDATA", SRC_TOC)[SRC_ENTRY])
+            print("  SURVIVAL logo: 5thMIX SYSDATA[9] frames 21 / 22 -> main menu DISC CHANGE")
+        sys6_new = append_pak(sys6_raw0, sb_entries)
         n6 = struct.unpack_from("<I", sys6_new, 4)[0]
         if (n6 + 1) * 8 > (1 << TOC_PAK_STRIDE_SHIFT):
             raise RuntimeError(f"SYS6TH TOC ({n6} entries) does not fit the 0x1000 pak slot")
@@ -1203,7 +1240,7 @@ def main(argv: list[str] | None = None) -> int:
                 aliases.append((int(a0_s), int(gid_s), mode))
                 print(f"    alias a0={a0_s} (6th '{titles[gid_by_a0[int(a0_s)]]}') <- {titles[int(gid_s)]} [{mode}]")
         full = build_full_list(exe, ext, manifest, mch_rows, bank2_epd, aliases, args.save_stage, args.sran_diag,
-                               args.sran_ident, selbgm_table, selbgm_values, args.measure)
+                               args.sran_ident, selbgm_table, selbgm_values, args.measure, have)
         apply_checked_patches(exe, full["patches"])
         patch_log += full["patches"]
         song_base = full["song_base"]

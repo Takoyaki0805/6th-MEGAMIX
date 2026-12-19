@@ -3045,8 +3045,8 @@
       "sid": 5,
       "ui_index": 1,
       "genre": "STYLISH GARAGE",
-      "title": "Body TOMOKI HIRATA",
-      "artist": "~remixed by r24bm",
+      "title": "Body",
+      "artist": "TOMOKI HIRATA ~remixed by r24bm",
       "bpm": 134,
       "bga_indices": [
         50,
@@ -3429,8 +3429,8 @@
       "sid": 8,
       "ui_index": 4,
       "genre": "SPEED GARAGE",
-      "title": "Ain`t it Good TOMOKI HIRATA",
-      "artist": "~remixed by r24bm",
+      "title": "Ain`t it Good",
+      "artist": "TOMOKI HIRATA ~remixed by r24bm",
       "bpm": 134,
       "bga_indices": [
         35,
@@ -3560,8 +3560,8 @@
       "sid": 9,
       "ui_index": 5,
       "genre": "FUNKY JAZZ GROOVE",
-      "title": "Stop Violence! Herbie Hammock",
-      "artist": "& His Band",
+      "title": "Stop Violence!",
+      "artist": "Herbie Hammock & His Band",
       "bpm": 113,
       "bga_indices": [
         22,
@@ -3689,8 +3689,8 @@
       "sid": 10,
       "ui_index": 6,
       "genre": "HARD HOUSE",
-      "title": "I.C.B. TOMOKI HIRATA",
-      "artist": "~remixed by r24bm",
+      "title": "I.C.B.",
+      "artist": "TOMOKI HIRATA ~remixed by r24bm",
       "bpm": 140,
       "bga_indices": [
         43,
@@ -41283,8 +41283,8 @@
       "disc_id": "sound_of_tokyo",
       "sid": 4,
       "ui_index": 0,
-      "genre": "WORLD GROOVE",
-      "title": "A View Askew",
+      "genre": "GROOVY DRUM METHOD",
+      "title": "Beat no Tatsujin",
       "artist": "Yasuharu Konishi",
       "bpm": 163,
       "bga_indices": [
@@ -41627,9 +41627,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 5,
       "ui_index": 1,
-      "genre": "FRENCH POP",
-      "title": "les filles",
-      "artist": "Yasuharu Konishi",
+      "genre": "BOOGIE DISCO BREAK",
+      "title": "How to Scratch Part.1",
+      "artist": "TMVG (AKIRA MIZUMOTO+HIBIKI TOKIWA)",
       "bpm": 119,
       "bga_indices": [
         131,
@@ -41971,9 +41971,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 6,
       "ui_index": 2,
-      "genre": "LOUNGE",
-      "title": "Readymade JBL",
-      "artist": "Yasuharu Konishi",
+      "genre": "LATIN BREAKBEATS",
+      "title": "mambotango no.5",
+      "artist": "COMOESTAS",
       "bpm": 135,
       "bga_indices": [
         29,
@@ -42315,9 +42315,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 7,
       "ui_index": 3,
-      "genre": "SOUL",
-      "title": "What Now?",
-      "artist": "Yasuharu Konishi",
+      "genre": "SWEET FUTURE JAZZ",
+      "title": "Young Gun(Who is H&H)",
+      "artist": "Tatsuo Sunaga",
       "bpm": 124,
       "bga_indices": [
         40,
@@ -42659,9 +42659,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 8,
       "ui_index": 4,
-      "genre": "SAMBA",
-      "title": "Samba!",
-      "artist": "Yasuharu Konishi",
+      "genre": "POP ART BREAKBEATS",
+      "title": "THIS FLIGHT TONIGHT",
+      "artist": "P&ART SASANOOOHA",
       "bpm": 185,
       "bga_indices": [
         121,
@@ -43001,9 +43001,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 9,
       "ui_index": 5,
-      "genre": "BIG BEAT",
-      "title": "The Sound of Tokyo",
-      "artist": "Yasuharu Konishi",
+      "genre": "JOKER BREAKBEATS",
+      "title": "a monkey scratches",
+      "artist": "atomic soul experiences",
       "bpm": 166,
       "bga_indices": [
         51,
@@ -43345,9 +43345,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 10,
       "ui_index": 6,
-      "genre": "MODS",
-      "title": "Here Today, Gone Tomorrow",
-      "artist": "Yasuharu Konishi",
+      "genre": "LATIN HI-NRG",
+      "title": "GAME OF EXOTICA",
+      "artist": "TAKE RODRIGUEZ AND HIS EXOTIC ARKESTRA",
       "bpm": 161,
       "bga_indices": [
         62,
@@ -43689,9 +43689,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 11,
       "ui_index": 7,
-      "genre": "JAZZ WALTZ",
-      "title": "1-2-3-4",
-      "artist": "Yasuharu Konishi",
+      "genre": "JAZZY GROOVE",
+      "title": "Chuukagai Daisakusen",
+      "artist": "Ken Yokoyama (CRAZY KEN BAND)",
       "bpm": 182,
       "bga_indices": [
         17,
@@ -44033,9 +44033,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 12,
       "ui_index": 8,
-      "genre": "BOSSA NOVA",
-      "title": "Bossa",
-      "artist": "Yasuharu Konishi",
+      "genre": "LOVE GROOVE",
+      "title": "I LOVE YOU",
+      "artist": "Karia Nomoto",
       "bpm": 127,
       "bga_indices": [
         97,
@@ -44377,9 +44377,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 13,
       "ui_index": 9,
-      "genre": "DISCO",
-      "title": "Love Covers",
-      "artist": "Yasuharu Konishi",
+      "genre": "JOKER SAMBA HOUSE",
+      "title": "Samba janai?",
+      "artist": "Rocketman",
       "bpm": 134,
       "bga_indices": [
         108,
@@ -44721,9 +44721,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 14,
       "ui_index": 10,
-      "genre": "GARAGE",
-      "title": "Midnight Special",
-      "artist": "Yasuharu Konishi",
+      "genre": "HAPPY HI-NRG",
+      "title": "BLAST OFF!",
+      "artist": "The Orangers",
       "bpm": 165,
       "bga_indices": [
         142,
@@ -45065,9 +45065,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 15,
       "ui_index": 11,
-      "genre": "HIP HOP",
-      "title": "24 Hours",
-      "artist": "Yasuharu Konishi",
+      "genre": "BRAZILIAN HOUSE POP",
+      "title": "A.O.R.",
+      "artist": "Mansfield",
       "bpm": 123,
       "bga_indices": [
         75,
@@ -45409,9 +45409,9 @@
       "disc_id": "sound_of_tokyo",
       "sid": 16,
       "ui_index": 12,
-      "genre": "READYMADE",
-      "title": "Tokyo Eyed Girl",
-      "artist": "Yasuharu Konishi",
+      "genre": "ORGAN JAZZ LOUNGE",
+      "title": "A! Kotori ni Nacchatta!",
+      "artist": "TUCKER",
       "bpm": 153,
       "bga_indices": [
         153,
@@ -90997,7 +90997,7 @@
       "orig_len_q": 1677,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "Body TOMOKI HIRATA",
+      "title_hint": "Body",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_N",
@@ -91060,7 +91060,7 @@
       "orig_len_q": 1610,
       "fnum": 1,
       "flag": 32,
-      "title_hint": "Ain`t it Good TOMOKI HIRATA",
+      "title_hint": "Ain`t it Good",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_N"
@@ -91080,7 +91080,7 @@
       "orig_len_q": 1611,
       "fnum": 1,
       "flag": 33,
-      "title_hint": "Ain`t it Good TOMOKI HIRATA",
+      "title_hint": "Ain`t it Good",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_N"
@@ -91100,7 +91100,7 @@
       "orig_len_q": 1788,
       "fnum": 1,
       "flag": 37,
-      "title_hint": "Stop Violence! Herbie Hammock",
+      "title_hint": "Stop Violence!",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_N"
@@ -91120,7 +91120,7 @@
       "orig_len_q": 1788,
       "fnum": 1,
       "flag": 37,
-      "title_hint": "Stop Violence! Herbie Hammock",
+      "title_hint": "Stop Violence!",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_N"
@@ -91140,7 +91140,7 @@
       "orig_len_q": 1814,
       "fnum": 1,
       "flag": 38,
-      "title_hint": "I.C.B. TOMOKI HIRATA",
+      "title_hint": "I.C.B.",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_N",
@@ -97038,7 +97038,7 @@
       "orig_len_q": 2415,
       "fnum": 1,
       "flag": 34,
-      "title_hint": "A View Askew",
+      "title_hint": "Beat no Tatsujin",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_N"
@@ -97058,7 +97058,7 @@
       "orig_len_q": 2415,
       "fnum": 1,
       "flag": 34,
-      "title_hint": "A View Askew",
+      "title_hint": "Beat no Tatsujin",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_N"
@@ -97078,7 +97078,7 @@
       "orig_len_q": 2415,
       "fnum": 1,
       "flag": 36,
-      "title_hint": "A View Askew",
+      "title_hint": "Beat no Tatsujin",
       "xa_mode": "18k_mono",
       "used_labels": [
         "1P_A",
@@ -97101,7 +97101,7 @@
       "orig_len_q": 2458,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "les filles",
+      "title_hint": "How to Scratch Part.1",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97123,7 +97123,7 @@
       "orig_len_q": 2458,
       "fnum": 1,
       "flag": 37,
-      "title_hint": "les filles",
+      "title_hint": "How to Scratch Part.1",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_A",
@@ -97145,7 +97145,7 @@
       "orig_len_q": 1873,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "Readymade JBL",
+      "title_hint": "mambotango no.5",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97167,7 +97167,7 @@
       "orig_len_q": 1873,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "Readymade JBL",
+      "title_hint": "mambotango no.5",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_A",
@@ -97189,7 +97189,7 @@
       "orig_len_q": 2109,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "What Now?",
+      "title_hint": "Young Gun(Who is H&H)",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97211,7 +97211,7 @@
       "orig_len_q": 2109,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "What Now?",
+      "title_hint": "Young Gun(Who is H&H)",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_A",
@@ -97233,7 +97233,7 @@
       "orig_len_q": 2420,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "Samba!",
+      "title_hint": "THIS FLIGHT TONIGHT",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97255,7 +97255,7 @@
       "orig_len_q": 2420,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "Samba!",
+      "title_hint": "THIS FLIGHT TONIGHT",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_A",
@@ -97277,7 +97277,7 @@
       "orig_len_q": 1698,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "The Sound of Tokyo",
+      "title_hint": "a monkey scratches",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97299,7 +97299,7 @@
       "orig_len_q": 1725,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "The Sound of Tokyo",
+      "title_hint": "a monkey scratches",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_A",
@@ -97321,7 +97321,7 @@
       "orig_len_q": 2080,
       "fnum": 1,
       "flag": 36,
-      "title_hint": "Here Today, Gone Tomorrow",
+      "title_hint": "GAME OF EXOTICA",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97346,7 +97346,7 @@
       "orig_len_q": 2489,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "1-2-3-4",
+      "title_hint": "Chuukagai Daisakusen",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97368,7 +97368,7 @@
       "orig_len_q": 2489,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "1-2-3-4",
+      "title_hint": "Chuukagai Daisakusen",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_A",
@@ -97390,7 +97390,7 @@
       "orig_len_q": 2528,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "Bossa",
+      "title_hint": "I LOVE YOU",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97412,7 +97412,7 @@
       "orig_len_q": 2528,
       "fnum": 1,
       "flag": 36,
-      "title_hint": "Bossa",
+      "title_hint": "I LOVE YOU",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_A",
@@ -97434,7 +97434,7 @@
       "orig_len_q": 2485,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "Love Covers",
+      "title_hint": "Samba janai?",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97456,7 +97456,7 @@
       "orig_len_q": 2485,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "Love Covers",
+      "title_hint": "Samba janai?",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_A",
@@ -97478,7 +97478,7 @@
       "orig_len_q": 2307,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "Midnight Special",
+      "title_hint": "BLAST OFF!",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97500,7 +97500,7 @@
       "orig_len_q": 2307,
       "fnum": 1,
       "flag": 35,
-      "title_hint": "Midnight Special",
+      "title_hint": "BLAST OFF!",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_A",
@@ -97522,7 +97522,7 @@
       "orig_len_q": 2329,
       "fnum": 1,
       "flag": 34,
-      "title_hint": "24 Hours",
+      "title_hint": "A.O.R.",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97547,7 +97547,7 @@
       "orig_len_q": 2399,
       "fnum": 1,
       "flag": 36,
-      "title_hint": "Tokyo Eyed Girl",
+      "title_hint": "A! Kotori ni Nacchatta!",
       "xa_mode": "18k_stereo",
       "used_labels": [
         "1P_A",
@@ -97569,7 +97569,7 @@
       "orig_len_q": 2399,
       "fnum": 1,
       "flag": 36,
-      "title_hint": "Tokyo Eyed Girl",
+      "title_hint": "A! Kotori ni Nacchatta!",
       "xa_mode": "18k_mono",
       "used_labels": [
         "2P_A",

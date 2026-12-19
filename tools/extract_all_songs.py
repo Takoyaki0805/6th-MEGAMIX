@@ -79,6 +79,10 @@ def _clean_multiline(raw_bytes: bytes) -> tuple[str, str, str]:
     if len(body) == 3 and body[-1].startswith("(") and not body[1].startswith(("(", "-", "~")):
         # artist with a parenthesised second line: MOTIVATION / DIMITRI FROM PARIS / (DIMITRI YERASIMOS)
         return (genre, body[0], f"{body[1]} {body[2]}")
+    if len(body) == 3 and body[-1].startswith(("~", "&")):
+        # artist continued on a second line (YebisuMIX / 3rdMIX): Body / TOMOKI HIRATA /
+        # ~remixed by r24bm, Stop Violence! / Herbie Hammock / & His Band
+        return (genre, body[0], f"{body[1]} {body[2]}")
     if len(body) >= 3 and body[-2].endswith("/"):
         # artist continued after "/": REMIXED BY U10G/ + DJ NAGUREO feat.CHAKA
         return (genre, " ".join(body[:-2]), body[-2] + body[-1])
@@ -444,22 +448,25 @@ def extract_mid_92b(
 
 TOKYO_STRUCT_END = 43  # 104-byte structs 4..42 (13 songs x NORMAL/HARD/ANOTHER)
 
-# Known official tracklist of beatmania THE SOUND OF TOKYO (SLPM-86769) by NORMAL sid (4..16).
+# Tracklist of beatmania THE SOUND OF TOKYO (SLPM-86769) by NORMAL sid (4..16). The disc has no title
+# strings (titles are images), so this comes from RemyWiki "CS bm THE SOUND OF TOKYO!" (2026-11-26);
+# each sid was matched by its BPM (struct +0x1C) and SP N/H/A stars, all 13 agree. Japanese titles /
+# artists are romanized (the 8x8 font is ASCII only).
 # sid 17..23 were once read as "(ANOTHER)" entries; they are the HARD structs of 7 songs.
 TOKYO_TITLES_BY_SID: dict[int, tuple[str, str, str]] = {
-    4: ("WORLD GROOVE", "A View Askew", "Yasuharu Konishi"),
-    5: ("FRENCH POP", "les filles", "Yasuharu Konishi"),
-    6: ("LOUNGE", "Readymade JBL", "Yasuharu Konishi"),
-    7: ("SOUL", "What Now?", "Yasuharu Konishi"),
-    8: ("SAMBA", "Samba!", "Yasuharu Konishi"),
-    9: ("BIG BEAT", "The Sound of Tokyo", "Yasuharu Konishi"),
-    10: ("MODS", "Here Today, Gone Tomorrow", "Yasuharu Konishi"),
-    11: ("JAZZ WALTZ", "1-2-3-4", "Yasuharu Konishi"),
-    12: ("BOSSA NOVA", "Bossa", "Yasuharu Konishi"),
-    13: ("DISCO", "Love Covers", "Yasuharu Konishi"),
-    14: ("GARAGE", "Midnight Special", "Yasuharu Konishi"),
-    15: ("HIP HOP", "24 Hours", "Yasuharu Konishi"),
-    16: ("READYMADE", "Tokyo Eyed Girl", "Yasuharu Konishi"),
+    4: ("GROOVY DRUM METHOD", "Beat no Tatsujin", "Yasuharu Konishi"),               # 163, 1/8/9
+    5: ("BOOGIE DISCO BREAK", "How to Scratch Part.1", "TMVG (AKIRA MIZUMOTO+HIBIKI TOKIWA)"),  # 119, 1/6/7
+    6: ("LATIN BREAKBEATS", "mambotango no.5", "COMOESTAS"),                       # 135, 1/6/7
+    7: ("SWEET FUTURE JAZZ", "Young Gun(Who is H&H)", "Tatsuo Sunaga"),             # 124, 2/5/6
+    8: ("POP ART BREAKBEATS", "THIS FLIGHT TONIGHT", "P&ART SASANOOOHA"),          # 185, 2/3/4
+    9: ("JOKER BREAKBEATS", "a monkey scratches", "atomic soul experiences"),       # 166, 3/5/6
+    10: ("LATIN HI-NRG", "GAME OF EXOTICA", "TAKE RODRIGUEZ AND HIS EXOTIC ARKESTRA"),  # 161, 3/5/6
+    11: ("JAZZY GROOVE", "Chuukagai Daisakusen", "Ken Yokoyama (CRAZY KEN BAND)"),  # 182, 3/6/7
+    12: ("LOVE GROOVE", "I LOVE YOU", "Karia Nomoto"),                             # 127, 3/4/5
+    13: ("JOKER SAMBA HOUSE", "Samba janai?", "Rocketman"),                         # 134, 4/5/6
+    14: ("HAPPY HI-NRG", "BLAST OFF!", "The Orangers"),                             # 165, 4/6/7
+    15: ("BRAZILIAN HOUSE POP", "A.O.R.", "Mansfield"),                             # 123, 4/6/6
+    16: ("ORGAN JAZZ LOUNGE", "A! Kotori ni Nacchatta!", "TUCKER"),                 # 109-154 (disc 153), 5/7/8
 }
 
 

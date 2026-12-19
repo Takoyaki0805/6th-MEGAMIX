@@ -23,9 +23,11 @@ A builder and patcher that merges **every song of all twelve PS1 5-key beatmania
 | Discs | All 12: 2ndMIX, Yebisu MIX, 3rdMIX, GOTTAMIX, 4thMIX, 5thMIX, BEST HITS, GOTTAMIX2, ClubMIX, featuring DREAMS COME TRUE, THE SOUND OF TOKYO, 6thMIX + CORE REMIX |
 | Songs | **299** (62 from 6th + 237 from the older discs), including hidden ANOTHERs, BEST HITS-only ANOTHERs and charts the original menus never showed |
 | Content | Charts, keysounds, BGA (all three layers) and 2P-side audio. Songs that appear on several discs are merged by comparing the charts, so nothing is lost |
-| Size | 448,023 / 450,000 sectors (one CD image). A **CD-R version** with mono music is 315,047 sectors and fits on a 74-minute CD-R |
+| Size | 448,026 / 450,000 sectors (one CD image). A **CD-R version** with mono music is 315,050 sectors and fits on a 74-minute CD-R |
 | Memory | **Runs on the standard 2 MB RAM** (no 8 MB emulator setting needed) |
 | Song select | Every song in one list, sortable by mix and filterable by mix |
+| Difficulties | The older discs' songs keep their original NORMAL / HARD / ANOTHER layout. Difficulties a song doesn't have are hidden on the song select screen |
+| SURVIVAL | Every song back to back, from the main menu (**only when built from all 12 discs**) |
 | Scores | Scores of the older discs' songs are saved to the memory card too (a separate 4-block file; the original 6th save is untouched) |
 
 ### Added menus
@@ -41,6 +43,25 @@ On the song select screen, press SELECT to open OPTION, then press **START** to 
 - **UI CUSTOMIZE**
   - SELECT BGM: use another mix's song-select music
 - **RECORDS**: records for every song, including the older discs' songs
+
+### Difficulties
+The older discs' songs follow the original releases (checked against the RemyWiki song lists):
+- Mixes with one level per song (2ndMIX, Yebisu MIX, 3rdMIX, GOTTAMIX, BEST HITS, GOTTAMIX2) have NORMAL only, except songs that also had a hard version, which is under HARD.
+- 4thMIX, 5thMIX, ClubMIX, featuring DREAMS COME TRUE and THE SOUND OF TOKYO have NORMAL / HARD / ANOTHER as on the disc. BONUS EDIT songs and hidden charts that were HARD-only or ANOTHER-only stay that way, and GOTTAMIX2's BONUS EDIT songs (the completeMIX 2 ANOTHER songs) are ANOTHER only.
+- A difficulty a song doesn't have is hidden, and a song without NORMAL starts on the lowest difficulty it has.
+
+### During play (LIVE HI-SPEED / LIVE COVER)
+- If HI-SPEED is on when a song starts: hold **START** and press a white key (1 / 3 / 5) to raise the speed by 0.25, or a black key (2 / 4) to lower it (x1.00 to x8.00). The new value is kept for the next song.
+- If SUDDEN+ or HIDDEN+ is on: hold **START** and spin the turntable to move the cover. With both on, press START twice to switch which one moves.
+- While START is held, the hi-speed, white number and green number are shown.
+- While any of these is on, giving up (FREE mode) takes **SELECT + START** held instead of START alone.
+
+### SURVIVAL (all 12 discs only)
+Built only when all 12 discs are used. Choose **SURVIVAL** on the main menu (it takes the place of DISC CHANGE, which this disc doesn't need; the logo comes from 5thMIX), join with START on the mode select screen as usual and pick any mode.
+- Every song once, in mix order (older discs first, then 6th / CORE REMIX), each on its lowest difficulty. The 2P-side songs of 2ndMIX's and 4thMIX's 1P / 2P pairs are left out, so it's 294 songs, about 10 hours.
+- The gauge follows EXPERT+: it carries over between songs, and the run ends when it runs out.
+- The course screen shows EXPERT+'s stage numbers (they cycle 1 to 9), and the menu item has no description line.
+- With fewer than 12 discs, the menu keeps DISC CHANGE as it is in the original game.
 
 ---
 
@@ -139,6 +160,21 @@ python tools/build_cdr.py
 | [docs/phase4_investigation.md](docs/phase4_investigation.md) | Notes on lifting the song limit |
 | [docs/hidden_another_brother_plan.md](docs/hidden_another_brother_plan.md) | How hidden charts are included |
 | [docs/chart_slot_params.md](docs/chart_slot_params.md) | Per-chart volume parameters |
+
+---
+
+## Changes
+
+### v1.1.0
+- **Difficulties**: the older discs' songs keep the NORMAL / HARD / ANOTHER layout of their original releases, and difficulties a song doesn't have are hidden.
+- **SURVIVAL** (all 12 discs only): every song back to back with the EXPERT+ gauge, from the main menu.
+- **LIVE HI-SPEED / LIVE COVER**: change the hi-speed and move the lane covers during play.
+- Song titles: THE SOUND OF TOKYO's titles are corrected, and Yebisu MIX / 3rdMIX titles whose artist name continues on a second line (Body, I.C.B., Stop Violence! and others) no longer carry part of the artist.
+
+### v1.0.x
+- v1.0.0: first release.
+- v1.0.1: source discs recognised by content (any file name), the release image built by default, English README and user guides.
+- v1.0.2: VERSION filter fix, link to the experimental CD-R build.
 
 ---
 

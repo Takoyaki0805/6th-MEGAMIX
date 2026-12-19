@@ -57,12 +57,12 @@
 | # | `sid` | Genre | Title | Artist | BPM | Charts (`label:chart/ks_hdr/ks_body/mch`) | BGA Indices | `MCH` (`ch, start_q, len_q`) |
 |---:|---:|---|---|---|---:|---|---|---|
 | 00 | `4` | FUNK | **Cat Song~Theme of UPA** | UPA&NORA | 127 | `1P_N:18/20/21/2`, `2P_N:19/20/21/2` | `15, 16, 17` | `ch=2, 0, 1977` |
-| 01 | `5` | STYLISH GARAGE | **Body TOMOKI HIRATA** | ~remixed by r24bm | 134 | `1P_N:52/54/55/10`, `2P_N:53/54/55/10` | `50, 51` | `ch=0, 3968, 1677` |
+| 01 | `5` | STYLISH GARAGE | **Body** | TOMOKI HIRATA ~remixed by r24bm | 134 | `1P_N:52/54/55/10`, `2P_N:53/54/55/10` | `50, 51` | `ch=0, 3968, 1677` |
 | 02 | `6` | BOSSA GROOVE | **PAPAYAPA BOSSA** | staccato two-J | 143 | `1P_N:58/60/62/1`, `2P_N:59/61/62/1` | `56, 57` | `ch=1, 0, 2021` |
 | 03 | `7` | ASIAN TRADITIONAL | **Changing the ASIA** | CHEAP FOREST | 95 | `1P_N:3/5/6/5`, `2P_N:4/5/6/5` | `1, 2` | `ch=2, 1978, 2187` |
-| 04 | `8` | SPEED GARAGE | **Ain`t it Good TOMOKI HIRATA** | ~remixed by r24bm | 134 | `1P_N:38/40/42/7`, `2P_N:39/41/42/8` | `35, 36, 37` | `ch=1, 2022, 1610` |
-| 05 | `9` | FUNKY JAZZ GROOVE | **Stop Violence! Herbie Hammock** | & His Band | 113 | `1P_N:24/26/27/3`, `2P_N:25/26/27/4` | `22, 23` | `ch=3, 0, 1788` |
-| 06 | `10` | HARD HOUSE | **I.C.B. TOMOKI HIRATA** | ~remixed by r24bm | 140 | `1P_N:46/48/49/9`, `2P_N:47/48/49/9` | `43, 44, 45` | `ch=1, 3633, 1814` |
+| 04 | `8` | SPEED GARAGE | **Ain`t it Good** | TOMOKI HIRATA ~remixed by r24bm | 134 | `1P_N:38/40/42/7`, `2P_N:39/41/42/8` | `35, 36, 37` | `ch=1, 2022, 1610` |
+| 05 | `9` | FUNKY JAZZ GROOVE | **Stop Violence!** | Herbie Hammock & His Band | 113 | `1P_N:24/26/27/3`, `2P_N:25/26/27/4` | `22, 23` | `ch=3, 0, 1788` |
+| 06 | `10` | HARD HOUSE | **I.C.B.** | TOMOKI HIRATA ~remixed by r24bm | 140 | `1P_N:46/48/49/9`, `2P_N:47/48/49/9` | `43, 44, 45` | `ch=1, 3633, 1814` |
 | 07 | `11` | BIGBEAT MIX | **METALGEAR SOLID~Main Theme** | ESPACIO BROTHERS | 140 | `1P_N:31/33/34/6`, `2P_N:32/33/34/6` | `28, 29, 30` | `ch=0, 2022, 1945` |
 | 08 | `12` | BOSSA GROOVE | **La Bossanova de Fabienne** | staccato two-F | 143 | `1P_N:65/67/69/0`, `2P_N:66/68/69/0` | `63, 64` | `ch=0, 0, 2021` |
 
@@ -76,7 +76,7 @@
 | 03 | `6` | BALLADE(JAZZ-SOUL)(2P) | **Do you love me?** | reo-nagumo | 100 | `1P_N:68/70/72/12`, `2P_N:69/71/72/13` | `66, 67, 5` | `ch=3, 4824, 1639` |
 | 04 | `7` | J-DANCE POP | **Believe again HYPER MEGA MIX** | dj nagureo featuring miryam | 130 | `1P_N:6/8/10/0`, `2P_N:7/9/10/0` | `3, 4, 5` | `ch=0, 0, 1674` |
 | 05 | `8` | HIPHOP | **s.d.z** | DJ mazinger featuring Muhammad | 100 | `1P_N:19/21/23/2`, `2P_N:20/22/23/2` | `17, 18, 5` | `ch=2, 0, 1695` |
-| 06 | `9` | FUNKY JAZZ GROOVE | **Stop Violence! Herbie Hammock** | & His Band | 113 | `1P_N:33/35/37/5`, `2P_N:34/36/37/6` | `31, 32, 5` | `ch=1, 1650, 1788` |
+| 06 | `9` | FUNKY JAZZ GROOVE | **Stop Violence!** | Herbie Hammock & His Band | 113 | `1P_N:33/35/37/5`, `2P_N:34/36/37/6` | `31, 32, 5` | `ch=1, 1650, 1788` |
 | 07 | `10` | HOUSE | **wild I-O** | nouvo nude | 130 | `1P_N:133/135/136/25`, `2P_N:134/137/138/25` | `131, 132, 5` | `ch=3, 9934, 1649` |
 | 08 | `11` | BOSSA GROOVE | **La Bossanova de Fabienne** | staccato two-F | 143 | `1P_N:174/176/178/30`, `2P_N:175/177/178/30` | `172, 173, 5` | `ch=1, 11677, 2021` |
 | 09 | `12` | 80`S J-POP | **Believe again** | Emotion of Sound featuring miryam | 130 | `1P_N:126/128/130/24`, `2P_N:127/129/130/24` | `124, 125, 5` | `ch=0, 9515, 1674` |
@@ -193,7 +193,7 @@
 | 31 | `35` | DANCEMANIA | **WONDERLAND** | X-TREME | 128 | `1P_N:28/32/33/2`, `2P_N:30/32/33/2` | `26, 31, 27` | `ch=2, 0, 1648` |
 | 32 | `36` | HIPHOP | **FREAKOUT** | ASLETICS | 101 | `1P_N:134/137/138/15`, `2P_N:135/137/138/15` | `131, 136` | `ch=2, 4939, 1649` |
 | 33 | `37` | ELECTRONICA | **SYSTEM** | RAM | 111 | `1P_N:98/102/103/11`, `2P_N:100/102/103/11` | `95, 101` | `ch=2, 3288, 1650` |
-| 34 | `38` | MONDO HOUSE | **MOTIVATION DIMITRI FROM PARIS** | (DIMITRI YERASIMOS) | 129 | `1P_N:126/129/130/14`, `2P_N:127/129/130/14` | `123, 128, 124` | `ch=3, 4930, 1670` |
+| 34 | `38` | MONDO HOUSE | **MOTIVATION** | DIMITRI FROM PARIS (DIMITRI YERASIMOS) | 129 | `1P_N:126/129/130/14`, `2P_N:127/129/130/14` | `123, 128, 124` | `ch=3, 4930, 1670` |
 | 35 | `39` | FUTURE JAZZ | **FINDING A NEW WORLD** | UTUMI | 160 | `1P_N:20/24/25/1`, `2P_N:22/24/25/1` | `19, 23` | `ch=1, 0, 1628` |
 | 36 | `43` | JAZZ ELECTRO | **MANMACHINE PLAYS JAZZ** | MIKIO ENDO | 114 | `1P_N:140/143/145/16`, `2P_N:141/144/145/17` | `139, 142` | `ch=0, 6552, 1647` |
 | 37 | `44` | GABBAH | **HELL SCAPER** | L.E.D.LIGHT-G | 190 | `1P_N:195/198/200/25`, `2P_N:196/199/200/25` | `194, 197` | `ch=0, 9961, 1624` |
@@ -203,7 +203,7 @@
 | 41 | `50` | RAVE | **R3** | tiger YAMATO | 157 | `1P_N:162/165/166/20`, `2P_N:163/165/166/20` | `160, 164` | `ch=0, 8200, 1760` |
 | 42 | `51` | TECHNO | **22DUNK** | SLAKE | 135 | `1P_N:155/158/159/19`, `2P_N:156/158/159/19` | `153, 157` | `ch=1, 6633, 1575` |
 | 43 | `52` | ALTERNATIVE ROCK | **PRINCE ON A STAR** | SPIRITUAL RIDE | 144 | `1P_N:170/174/175/21`, `2P_N:172/174/175/22` | `167, 173, 168` | `ch=1, 8209, 1859` |
-| 44 | `53` | AMBIENT MIX | **Ave Maria Angelic Opera System** | (feat.AKANE) | 167 | `1P_N:392/395/397/59`, `2P_N:393/396/397/60` | `391, 394` | `ch=2, 24336, 2174` |
+| 44 | `53` | AMBIENT MIX | **Ave Maria** | Angelic Opera System (feat.AKANE) | 167 | `1P_N:392/395/397/59`, `2P_N:393/396/397/60` | `391, 394` | `ch=2, 24336, 2174` |
 | 45 | `54` | WARP HOUSE | **OVERBLAST!!** | L.E.D.LIGHT | 147 | `1P_N:385/388/390/56`, `2P_N:386/389/390/57` | `384, 387` | `ch=0, 23493, 1554` |
 | 46 | `55` | V.R.D.J SKILLS | **BATTLE BREAKS** | DJ TAKAWO | 112 | `1P_N:378/381/383/53`, `2P_N:379/382/383/54` | `377, 380` | `ch=3, 21402, 2265` |
 | 47 | `56` | EPIC HOUSE | **Miracle Moon -L.E.D.LIGHT STYLE MIX-** | Togo Project feat. Sana | 138 | `1P_N:371/374/376/51`, `2P_N:372/375/376/52` | `369, 373, 370` | `ch=2, 19988, 2162` |
@@ -244,17 +244,17 @@
 | 28 | `32` | ELECTRO HOUSE(Hard Version) | **Jaques Your Body (Make Me Sweat)`99 Mix** | Les Rythmes Digitales | 125 | `1P_N:67/69/70/57`, `2P_N:68/69/70/58` | `64, 65, 66` | `ch=0, 28642, 1708` |
 | 29 | `33` | CUBAN GROOVE(Hard Version) | **SANA MOLLETE NE ENTE** | Togo Project feat. Sana | 90 | `1P_N:77/81/82/31`, `2P_N:78/81/82/32` | `83, 84, 85` | `ch=1, 15083, 2307` |
 | 30 | `34` | REGGAE | **BOA BOA LADY** | jammaster`73 | 90 | `1P_N:171/173/174/52`, `2P_N:172/173/174/52` | `175, 176, 177` | `ch=2, 25999, 2058` |
-| 31 | `35` | JUNGLE | **PARANOIA MAX(FUNKY BLEEP MIX) 190** | another mixed by DEPROGRAM MAN | 190 | `1P_N:135/137/138/51`, `2P_N:136/137/138/51` | `139, 140` | `ch=1, 24588, 1588` |
-| 32 | `36` | BOSSA GROOVE | **La Bossanova de Fabienne (BOSSA BOSSA MIX)staccato two-F** | another mixed by DOCTOR S | 143 | `1P_N:111/113/114/50`, `2P_N:112/113/114/50` | `115, 116` | `ch=3, 24555, 2031` |
-| 33 | `37` | BALLADE | **Do you love me? (SOFT LANDING MIX) reo-nagumo** | another mixed by DOCTOR S | 200 | `1P_N:105/107/108/45`, `2P_N:106/107/108/45` | `109, 110` | `ch=3, 22900, 1654` |
-| 34 | `38` | HARD TECHNO | **ATTACK THE MUSIC(49 MUSIC MIX) DJ FX** | another mixed by DEPROGRAM MAN | 140 | `1P_N:123/125/126/49`, `2P_N:124/125/126/49` | `127, 128` | `ch=0, 24519, 1645` |
-| 35 | `39` | RAVE | **CHAIN(CONNECTION MIX) RAM** | another mixed by DOCTOR S | 152 | `1P_N:141/143/144/48`, `2P_N:142/143/144/48` | `145, 146` | `ch=2, 24347, 1651` |
-| 36 | `40` | TECHNO | **DENIM(ELECTRO MIX) SLAKE** | another mixed by DEPROGRAM MAN | 150 | `1P_N:159/161/162/46`, `2P_N:160/161/162/47` | `163, 164` | `ch=0, 22960, 1558` |
-| 37 | `41` | SKA | **SKA A GO GO(PERFECT MIX) THE BALD HEADS** | another mixed by DOCTOR S | 160 | `1P_N:117/119/120/41`, `2P_N:118/119/120/42` | `121, 122` | `ch=3, 21244, 1655` |
-| 38 | `42` | DRUM`N BASS | **SUPER HIGHWAY(SUPER SUBWAY MIX) nouvo nude** | another mixed by DOCTOR S | 160 | `1P_N:129/131/132/40`, `2P_N:130/131/132/40` | `133, 134` | `ch=2, 20888, 1806` |
-| 39 | `43` | DIGITAL HARDCORE | **CRYMSON(SCARLET MIX) RAM** | another mixed by DOCTOR S | 240 | `1P_N:153/155/156/44`, `2P_N:154/155/156/44` | `157, 158` | `ch=2, 22695, 1651` |
-| 40 | `44` | GABBAH | **HELL SCAPER(SLASHING MIX) L.E.D.LIGHT-G** | another mixed by DEPROGRAM MAN | 190 | `1P_N:165/167/168/43`, `2P_N:166/167/168/43` | `169, 170` | `ch=1, 21387, 1647` |
-| 41 | `45` | TRANCE | **GENOM SCREAMS(SPIRITUAL MIX) L.E.D.LIGHT** | another mixed by DOCTOR S | 150 | `1P_N:147/149/150/39`, `2P_N:148/149/150/39` | `151, 152` | `ch=1, 19734, 1652` |
+| 31 | `35` | JUNGLE | **PARANOIA MAX(FUNKY BLEEP MIX)** | 190 another mixed by DEPROGRAM MAN | 190 | `1P_N:135/137/138/51`, `2P_N:136/137/138/51` | `139, 140` | `ch=1, 24588, 1588` |
+| 32 | `36` | BOSSA GROOVE | **La Bossanova de Fabienne (BOSSA BOSSA MIX)** | staccato two-F another mixed by DOCTOR S | 143 | `1P_N:111/113/114/50`, `2P_N:112/113/114/50` | `115, 116` | `ch=3, 24555, 2031` |
+| 33 | `37` | BALLADE | **Do you love me? (SOFT LANDING MIX)** | reo-nagumo another mixed by DOCTOR S | 200 | `1P_N:105/107/108/45`, `2P_N:106/107/108/45` | `109, 110` | `ch=3, 22900, 1654` |
+| 34 | `38` | HARD TECHNO | **ATTACK THE MUSIC(49 MUSIC MIX)** | DJ FX another mixed by DEPROGRAM MAN | 140 | `1P_N:123/125/126/49`, `2P_N:124/125/126/49` | `127, 128` | `ch=0, 24519, 1645` |
+| 35 | `39` | RAVE | **CHAIN(CONNECTION MIX)** | RAM another mixed by DOCTOR S | 152 | `1P_N:141/143/144/48`, `2P_N:142/143/144/48` | `145, 146` | `ch=2, 24347, 1651` |
+| 36 | `40` | TECHNO | **DENIM(ELECTRO MIX)** | SLAKE another mixed by DEPROGRAM MAN | 150 | `1P_N:159/161/162/46`, `2P_N:160/161/162/47` | `163, 164` | `ch=0, 22960, 1558` |
+| 37 | `41` | SKA | **SKA A GO GO(PERFECT MIX)** | THE BALD HEADS another mixed by DOCTOR S | 160 | `1P_N:117/119/120/41`, `2P_N:118/119/120/42` | `121, 122` | `ch=3, 21244, 1655` |
+| 38 | `42` | DRUM`N BASS | **SUPER HIGHWAY(SUPER SUBWAY MIX)** | nouvo nude another mixed by DOCTOR S | 160 | `1P_N:129/131/132/40`, `2P_N:130/131/132/40` | `133, 134` | `ch=2, 20888, 1806` |
+| 39 | `43` | DIGITAL HARDCORE | **CRYMSON(SCARLET MIX)** | RAM another mixed by DOCTOR S | 240 | `1P_N:153/155/156/44`, `2P_N:154/155/156/44` | `157, 158` | `ch=2, 22695, 1651` |
+| 40 | `44` | GABBAH | **HELL SCAPER(SLASHING MIX)** | L.E.D.LIGHT-G another mixed by DEPROGRAM MAN | 190 | `1P_N:165/167/168/43`, `2P_N:166/167/168/43` | `169, 170` | `ch=1, 21387, 1647` |
+| 41 | `45` | TRANCE | **GENOM SCREAMS(SPIRITUAL MIX)** | L.E.D.LIGHT another mixed by DOCTOR S | 150 | `1P_N:147/149/150/39`, `2P_N:148/149/150/39` | `151, 152` | `ch=1, 19734, 1652` |
 
 ## 2.8 `clubmix` — beatmania APPEND ClubMIX (42 entries)
 
@@ -276,9 +276,9 @@
 | 13 | `31` | ACID BEATS | **TetraQ** | TaQ | 171 | `1P_N:117/121/122/7`, `2P_N:119/121/122/7`, `1P_H:118/121/122/8`, `2P_H:120/121/122/8` | `123, 124` | `ch=2, 2088, 1627` |
 | 14 | `33` | LATIN SKA | **TURNING THE MOTOR OVER** | Delaware feat. Jeff Coote | 178 | `1P_N:125/129/130/10`, `2P_N:127/129/130/10`, `1P_H:126/129/130/11`, `2P_H:128/129/130/11` | `131, 133, 132` | `ch=1, 3356, 1652` |
 | 15 | `35` | TRIBAL | **ZANZIBAR** | Delaware | 125 | `1P_N:134/138/139/13`, `2P_N:136/138/139/13`, `1P_H:135/138/139/13`, `2P_H:137/138/139/13` | `140, 141` | `ch=3, 4997, 1682` |
-| 16 | `37` | LATIN HOUSE | **FALLING COSA NOSTRA** | (YUKIHIRO FUKUTOMI REMIX) | 125 | `1P_N:142/146/148/31`, `2P_N:144/146/148/31`, `1P_H:143/147/149/32`, `2P_H:145/147/149/32` | `150, 151` | `ch=2, 12143, 1686` |
+| 16 | `37` | LATIN HOUSE | **FALLING** | COSA NOSTRA (YUKIHIRO FUKUTOMI REMIX) | 125 | `1P_N:142/146/148/31`, `2P_N:144/146/148/31`, `1P_H:143/147/149/32`, `2P_H:145/147/149/32` | `150, 151` | `ch=2, 12143, 1686` |
 | 17 | `39` | MODS | **BANG BANG BANG** | REMIXED BY TATSUYA NISHIWAKI feat.REIKA MORISHITA | 200 | `1P_N:152/156/157/38`, `2P_N:154/156/157/39`, `1P_H:153/156/157/38`, `2P_H:155/156/157/39` | `158, 159, 160` | `ch=0, 15354, 2011` |
-| 18 | `41` | 80`S DISCO | **KOI NO BOOGIE-WOOGIE TRAIN REMIXED BY U10G/** | DJ NAGUREO feat.CHAKA | 120 | `1P_N:161/165/167/40`, `2P_N:163/165/167/40`, `1P_H:162/166/168/41`, `2P_H:164/166/168/41` | `169, 170` | `ch=1, 16425, 1988` |
+| 18 | `41` | 80`S DISCO | **KOI NO BOOGIE-WOOGIE TRAIN** | REMIXED BY U10G/DJ NAGUREO feat.CHAKA | 120 | `1P_N:161/165/167/40`, `2P_N:163/165/167/40`, `1P_H:162/166/168/41`, `2P_H:164/166/168/41` | `169, 170` | `ch=1, 16425, 1988` |
 | 19 | `43` | HIPHOP | **NOFIA** | Delaware feat. Ike Nelson | 110 | `1P_N:171/175/176/3`, `2P_N:173/175/176/3`, `1P_H:172/175/176/3`, `2P_H:174/175/176/3` | `177, 178` | `ch=3, 0, 1643` |
 | 20 | `45` | PROGRESSIVE | **THE FALL** | AKI | 143 | `1P_N:179/183/184/9`, `2P_N:181/183/184/9`, `1P_H:180/183/184/9`, `2P_H:182/183/184/9` | `185, 186` | `ch=3, 3348, 1648` |
 | 21 | `47` | MINIMAL | **SPARKER** | SLAKE | 141 | `1P_N:187/191/192/5`, `2P_N:189/191/192/5`, `1P_H:188/191/192/6`, `2P_H:190/191/192/6` | `193, 194` | `ch=0, 1693, 1650` |
@@ -307,19 +307,19 @@
 
 | # | `sid` | Genre | Title | Artist | BPM | Charts (`label:chart/ks_hdr/ks_body/mch`) | BGA Indices | `MCH` (`ch, start_q, len_q`) |
 |---:|---:|---|---|---|---:|---|---|---|
-| 00 | `4` | WORLD GROOVE | **A View Askew** | Yasuharu Konishi | 163 | `1P_N:78/84/85/20`, `2P_N:79/84/85/21`, `1P_H:80/84/85/19`, `2P_H:81/84/85/19`, `1P_A:82/84/85/19`, `2P_A:83/84/85/19` | `86, 87, 88` | `ch=0, 6751, 2415` |
-| 01 | `5` | FRENCH POP | **les filles** | Yasuharu Konishi | 119 | `1P_N:127/129/130/29`, `2P_N:128/129/130/30`, `1P_H:125/129/130/29`, `2P_H:126/129/130/30`, `1P_A:123/129/130/29`, `2P_A:124/129/130/30` | `131, 132, 133` | `ch=2, 10955, 2458` |
-| 02 | `6` | LOUNGE | **Readymade JBL** | Yasuharu Konishi | 135 | `1P_N:20/27/28/3`, `2P_N:21/27/28/4`, `1P_H:22/26/28/3`, `2P_H:23/26/28/4`, `1P_A:24/26/28/3`, `2P_A:25/26/28/4` | `29, 30, 31` | `ch=3, 0, 1873` |
-| 03 | `7` | SOUL | **What Now?** | Yasuharu Konishi | 124 | `1P_N:32/38/39/8`, `2P_N:33/38/39/9`, `1P_H:34/38/39/8`, `2P_H:35/38/39/9`, `1P_A:36/38/39/8`, `2P_A:37/38/39/9` | `40, 41, 42` | `ch=0, 2490, 2109` |
-| 04 | `8` | SAMBA | **Samba!** | Yasuharu Konishi | 185 | `1P_N:112/119/120/35`, `2P_N:113/119/120/36`, `1P_H:114/119/120/35`, `2P_H:115/119/120/36`, `1P_A:116/118/120/35`, `2P_A:117/118/120/36` | `121, 122` | `ch=2, 13851, 2420` |
-| 05 | `9` | BIG BEAT | **The Sound of Tokyo** | Yasuharu Konishi | 166 | `1P_N:43/49/50/11`, `2P_N:44/49/50/12`, `1P_H:45/49/50/11`, `2P_H:46/49/50/12`, `1P_A:47/49/50/11`, `2P_A:48/49/50/12` | `51, 52, 53` | `ch=2, 3108, 1698` |
-| 06 | `10` | MODS | **Here Today, Gone Tomorrow** | Yasuharu Konishi | 161 | `1P_N:54/60/61/14`, `2P_N:55/60/61/14`, `1P_H:56/60/61/14`, `2P_H:57/60/61/14`, `1P_A:58/60/61/14`, `2P_A:59/60/61/14` | `62, 63, 64` | `ch=3, 4610, 2080` |
-| 07 | `11` | JAZZ WALTZ | **1-2-3-4** | Yasuharu Konishi | 182 | `1P_N:9/15/16/0`, `2P_N:10/15/16/1`, `1P_H:11/15/16/0`, `2P_H:12/15/16/1`, `1P_A:13/15/16/0`, `2P_A:14/15/16/1` | `17, 18, 19` | `ch=0, 0, 2489` |
-| 08 | `12` | BOSSA NOVA | **Bossa** | Yasuharu Konishi | 127 | `1P_N:89/95/96/16`, `2P_N:90/95/96/17`, `1P_H:91/95/96/16`, `2P_H:92/95/96/17`, `1P_A:93/95/96/16`, `2P_A:94/95/96/17` | `97, 98, 99` | `ch=1, 4990, 2528` |
-| 09 | `13` | DISCO | **Love Covers** | Yasuharu Konishi | 134 | `1P_N:100/106/107/32`, `2P_N:101/106/107/33`, `1P_H:102/106/107/32`, `2P_H:103/106/107/33`, `1P_A:104/106/107/32`, `2P_A:105/106/107/33` | `108, 110, 111` | `ch=1, 12243, 2485` |
-| 10 | `14` | GARAGE | **Midnight Special** | Yasuharu Konishi | 165 | `1P_N:134/140/141/26`, `2P_N:135/140/141/27`, `1P_H:136/140/141/26`, `2P_H:137/140/141/27`, `1P_A:138/140/141/26`, `2P_A:139/140/141/27` | `142, 143, 144` | `ch=0, 9561, 2307` |
-| 11 | `15` | HIP HOP | **24 Hours** | Yasuharu Konishi | 123 | `1P_N:65/73/74/6`, `2P_N:66/73/74/6`, `1P_H:67/73/74/6`, `2P_H:68/73/74/6`, `1P_A:69/71/72/6`, `2P_A:70/71/72/6` | `75, 76, 77` | `ch=3, 2280, 2329` |
-| 12 | `16` | READYMADE | **Tokyo Eyed Girl** | Yasuharu Konishi | 153 | `1P_N:149/151/152/23`, `2P_N:150/151/152/24`, `1P_H:147/151/152/23`, `2P_H:148/151/152/24`, `1P_A:145/151/152/23`, `2P_A:146/151/152/24` | `153, 154, 155` | `ch=2, 8182, 2399` |
+| 00 | `4` | GROOVY DRUM METHOD | **Beat no Tatsujin** | Yasuharu Konishi | 163 | `1P_N:78/84/85/20`, `2P_N:79/84/85/21`, `1P_H:80/84/85/19`, `2P_H:81/84/85/19`, `1P_A:82/84/85/19`, `2P_A:83/84/85/19` | `86, 87, 88` | `ch=0, 6751, 2415` |
+| 01 | `5` | BOOGIE DISCO BREAK | **How to Scratch Part.1** | TMVG (AKIRA MIZUMOTO+HIBIKI TOKIWA) | 119 | `1P_N:127/129/130/29`, `2P_N:128/129/130/30`, `1P_H:125/129/130/29`, `2P_H:126/129/130/30`, `1P_A:123/129/130/29`, `2P_A:124/129/130/30` | `131, 132, 133` | `ch=2, 10955, 2458` |
+| 02 | `6` | LATIN BREAKBEATS | **mambotango no.5** | COMOESTAS | 135 | `1P_N:20/27/28/3`, `2P_N:21/27/28/4`, `1P_H:22/26/28/3`, `2P_H:23/26/28/4`, `1P_A:24/26/28/3`, `2P_A:25/26/28/4` | `29, 30, 31` | `ch=3, 0, 1873` |
+| 03 | `7` | SWEET FUTURE JAZZ | **Young Gun(Who is H&H)** | Tatsuo Sunaga | 124 | `1P_N:32/38/39/8`, `2P_N:33/38/39/9`, `1P_H:34/38/39/8`, `2P_H:35/38/39/9`, `1P_A:36/38/39/8`, `2P_A:37/38/39/9` | `40, 41, 42` | `ch=0, 2490, 2109` |
+| 04 | `8` | POP ART BREAKBEATS | **THIS FLIGHT TONIGHT** | P&ART SASANOOOHA | 185 | `1P_N:112/119/120/35`, `2P_N:113/119/120/36`, `1P_H:114/119/120/35`, `2P_H:115/119/120/36`, `1P_A:116/118/120/35`, `2P_A:117/118/120/36` | `121, 122` | `ch=2, 13851, 2420` |
+| 05 | `9` | JOKER BREAKBEATS | **a monkey scratches** | atomic soul experiences | 166 | `1P_N:43/49/50/11`, `2P_N:44/49/50/12`, `1P_H:45/49/50/11`, `2P_H:46/49/50/12`, `1P_A:47/49/50/11`, `2P_A:48/49/50/12` | `51, 52, 53` | `ch=2, 3108, 1698` |
+| 06 | `10` | LATIN HI-NRG | **GAME OF EXOTICA** | TAKE RODRIGUEZ AND HIS EXOTIC ARKESTRA | 161 | `1P_N:54/60/61/14`, `2P_N:55/60/61/14`, `1P_H:56/60/61/14`, `2P_H:57/60/61/14`, `1P_A:58/60/61/14`, `2P_A:59/60/61/14` | `62, 63, 64` | `ch=3, 4610, 2080` |
+| 07 | `11` | JAZZY GROOVE | **Chuukagai Daisakusen** | Ken Yokoyama (CRAZY KEN BAND) | 182 | `1P_N:9/15/16/0`, `2P_N:10/15/16/1`, `1P_H:11/15/16/0`, `2P_H:12/15/16/1`, `1P_A:13/15/16/0`, `2P_A:14/15/16/1` | `17, 18, 19` | `ch=0, 0, 2489` |
+| 08 | `12` | LOVE GROOVE | **I LOVE YOU** | Karia Nomoto | 127 | `1P_N:89/95/96/16`, `2P_N:90/95/96/17`, `1P_H:91/95/96/16`, `2P_H:92/95/96/17`, `1P_A:93/95/96/16`, `2P_A:94/95/96/17` | `97, 98, 99` | `ch=1, 4990, 2528` |
+| 09 | `13` | JOKER SAMBA HOUSE | **Samba janai?** | Rocketman | 134 | `1P_N:100/106/107/32`, `2P_N:101/106/107/33`, `1P_H:102/106/107/32`, `2P_H:103/106/107/33`, `1P_A:104/106/107/32`, `2P_A:105/106/107/33` | `108, 110, 111` | `ch=1, 12243, 2485` |
+| 10 | `14` | HAPPY HI-NRG | **BLAST OFF!** | The Orangers | 165 | `1P_N:134/140/141/26`, `2P_N:135/140/141/27`, `1P_H:136/140/141/26`, `2P_H:137/140/141/27`, `1P_A:138/140/141/26`, `2P_A:139/140/141/27` | `142, 143, 144` | `ch=0, 9561, 2307` |
+| 11 | `15` | BRAZILIAN HOUSE POP | **A.O.R.** | Mansfield | 123 | `1P_N:65/73/74/6`, `2P_N:66/73/74/6`, `1P_H:67/73/74/6`, `2P_H:68/73/74/6`, `1P_A:69/71/72/6`, `2P_A:70/71/72/6` | `75, 76, 77` | `ch=3, 2280, 2329` |
+| 12 | `16` | ORGAN JAZZ LOUNGE | **A! Kotori ni Nacchatta!** | TUCKER | 153 | `1P_N:149/151/152/23`, `2P_N:150/151/152/24`, `1P_H:147/151/152/23`, `2P_H:148/151/152/24`, `1P_A:145/151/152/23`, `2P_A:146/151/152/24` | `153, 154, 155` | `ch=2, 8182, 2399` |
 
 ## 2.10 `best_hits` — beatmania BEST HITS (46 entries)
 

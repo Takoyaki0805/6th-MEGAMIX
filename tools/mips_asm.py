@@ -58,8 +58,10 @@ class Asm:
     def nop(self): self.word(0)
     def addiu(self, rt, rs, imm): self._i(9, rs, rt, imm)
     def slti(self, rt, rs, imm): self._i(10, rs, rt, imm)
+    def sltiu(self, rt, rs, imm): self._i(11, rs, rt, imm)
     def andi(self, rt, rs, imm): self._i(12, rs, rt, imm)
     def ori(self, rt, rs, imm): self._i(13, rs, rt, imm)
+    def xori(self, rt, rs, imm): self._i(14, rs, rt, imm)
     def lui(self, rt, imm): self._i(15, "zero", rt, imm)
     def lb(self, rt, off, rs): self._i(32, rs, rt, off)
     def lh(self, rt, off, rs): self._i(33, rs, rt, off)
@@ -80,6 +82,13 @@ class Asm:
     def srl(self, rd, rt, sa): self._r("zero", rt, rd, sa, 2)
     def and_(self, rd, rs, rt): self._r(rs, rt, rd, 0, 36)
     def or_(self, rd, rs, rt): self._r(rs, rt, rd, 0, 37)
+    def xor(self, rd, rs, rt): self._r(rs, rt, rd, 0, 38)
+    # HI/LO: mflo / mfhi interlock on a running mult / div, but the two instructions after an
+    # mflo / mfhi must not be another mult / div (R3000 hazard) -- the caller keeps that gap.
+    def mult(self, rs, rt): self._r(rs, rt, "zero", 0, 24)
+    def div(self, rs, rt): self._r(rs, rt, "zero", 0, 26)
+    def mfhi(self, rd): self._r("zero", "zero", rd, 0, 16)
+    def mflo(self, rd): self._r("zero", "zero", rd, 0, 18)
     def move(self, rd, rs): self.addu(rd, rs, "zero")
 
     def li(self, rt, imm):
@@ -103,6 +112,7 @@ class Asm:
 
     def beq(self, rs, rt, label): self._branch(4, rs, rt, label)
     def bne(self, rs, rt, label): self._branch(5, rs, rt, label)
+    def blez(self, rs, label): self._branch(6, rs, "zero", label)
 
     def assemble(self) -> bytes:
         out = bytearray()

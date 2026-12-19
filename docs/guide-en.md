@@ -5,6 +5,8 @@
 This guide takes you from your own PS1 beatmania disc images to an all-songs disc image (`.cue` / `.bin`) that you can play in an emulator.
 
 > [!IMPORTANT]
+> This is an unofficial fan project. It is not affiliated with or endorsed by KONAMI / BEMANI. Trademarks belong to their owners. The tool is free.
+>
 > This tool contains no game data. Use discs that you own and obtained legitimately. **Do not distribute the image you build.**
 
 ---

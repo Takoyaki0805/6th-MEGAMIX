@@ -11,7 +11,7 @@ A builder and patcher that merges **every song of all twelve PS1 5-key beatmania
 > - This is an unofficial fan project. It is not affiliated with or endorsed by KONAMI / BEMANI. The tool is free.
 > - This repository contains **no game data**: no disc images, audio, graphics, charts or executables. The tool builds the image on your PC from disc images you supply.
 > - Use discs that you own and obtained legitimately. **Do not distribute the images you build.**
-> - "beatmania" and "BEMANI" are trademarks of Konami Digital Entertainment. Other trademarks belong to their owners.
+> - "beatmania" and "BEMANI" are trademarks of Konami Digital Entertainment. "PlayStation" is a trademark of Sony Interactive Entertainment. Other trademarks belong to their owners.
 > - Please don't contact KONAMI about this project. Report problems in this repository's Issues.
 
 ---

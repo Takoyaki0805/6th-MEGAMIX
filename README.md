@@ -8,7 +8,7 @@ A builder and patcher that merges **every song of all twelve PS1 5-key beatmania
 > **This is the `cdr` branch: an experimental build for the adventurous who want to boot it on a real PS1.** It adds `tools/build_cdr.py`, which makes an image with mono music that fits on a 74-minute CD-R. It has not been tested on real hardware. For the regular build, use the [`main` branch](https://github.com/Takoyaki0805/6th-MEGAMIX/tree/main).
 
 > [!IMPORTANT]
-> - This is an unofficial fan project. It is not affiliated with or endorsed by KONAMI / BEMANI.
+> - This is an unofficial fan project. It is not affiliated with or endorsed by KONAMI / BEMANI. The tool is free.
 > - This repository contains **no game data**: no disc images, audio, graphics, charts or executables. The tool builds the image on your PC from disc images you supply.
 > - Use discs that you own and obtained legitimately. **Do not distribute the images you build.**
 > - "beatmania" and "BEMANI" are trademarks of Konami Digital Entertainment. Other trademarks belong to their owners.
@@ -188,6 +188,9 @@ Don't attach disc images or files that contain game data, such as save states or
 
 ## Credits
 This project was made together with [Claude](https://claude.com/claude-code), Anthropic's AI. Claude did much of the format analysis, the disassembly and reading of 6th's executable, and the implementation of the tools and patches. The author set the direction and tested everything in DuckStation.
+
+- [EMPRESS MEGAMIX](https://github.com/marysiamzawka/empress-megamix), a fan project that merges songs into PS2 beatmania IIDX 16 EMPRESS, showed the way: a builder that works only from the user's own discs, and its notices. Thanks to its author.
+- Song titles, artists and the original difficulty layouts were checked against [RemyWiki](https://remywiki.com/).
 
 ## License
 The tools and documents are under the [MIT License](LICENSE). The game data and its copyrights belong to their owners.

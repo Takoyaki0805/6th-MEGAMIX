@@ -304,6 +304,7 @@ class Phase4:
         size = (off_r + 2 * n1 + 15) & ~15
         self.work_mod = size
         size = (size + mod_bytes + 15) & ~15
+        self.off_f, self.off_g = off_f, off_g
         remap = {592: off_l, 860: off_f, 992: off_f + 2 * RANDOM_ID, 994: off_g,
                  1126: off_g + 2 * RANDOM_ID, 1128: off_r}
         from mips_scan import iter_words, s16
@@ -380,6 +381,61 @@ class Phase4:
 
         self.patches.append((0x8004930C, jal_word(0x800522C0), jal_word(self._cave(banner_pos)),
                              "phase4: records title text under the version tag (legacy)"))
+
+    # ---------------- difficulty mask ----------------
+    def diff_mask(self) -> None:
+        """Per-song difficulty mask (select work +860[id], bit0 N / bit1 H / bit2 A). Vanilla stores 3
+        (N and H always present) and ORs 4 when 0x8001EF34 finds an ANOTHER chart. The difficulty
+        switch 0x8001C64C only moves songs whose bit is set, so a song without HARD stays on NORMAL
+        and its HARD icon is hidden. Replaces `jal 0x8001EF34` at 0x8001E610: its delay slot has just
+        stored 3 at v0 + 860 (v0 = work + 2 * id, a0 = id); the cave rewrites the mask from the chart
+        slots (chart index -1 = empty) and returns 0x8001EF34's result. No stack, no calls.
+
+        Initial difficulty: the select work was just zeroed (+994[id] = 0 = NORMAL) and right after
+        this pass 0x8001E79C.. calls 0x8001C64C(d) for d = 0..current, which only moves songs having d.
+        A song without NORMAL (HARD / ANOTHER only) is preset here to its lowest difficulty, so it
+        never stays on an empty slot."""
+        off_f, off_g = self.off_f, self.off_g
+        chart0 = self.song_base + 0x3E  # 1P_N chart index (+42 per side, +14 per diff)
+
+        def cave(a):
+            a.addiu("t0", "zero", RANDOM_ID)
+            a.beq("a0", "t0", "rnd"); a.nop()
+            a.lui("t1", 0x800A); a.lw("t1", 7304, "t1"); a.nop()   # side (1 single / 2 battle), as 0x8001EF34
+            a.addiu("t1", "t1", -1)
+            a.sll("t2", "a0", 7); a.sll("t3", "a0", 3); a.addu("t2", "t2", "t3")   # id * 136
+            a.sll("t3", "t1", 5); a.sll("t4", "t1", 3); a.addu("t3", "t3", "t4")
+            a.sll("t4", "t1", 1); a.addu("t3", "t3", "t4"); a.addu("t2", "t2", "t3")  # + side * 42
+            a.la("t3", chart0); a.addu("t2", "t2", "t3")
+            a.lh("t3", 0, "t2"); a.lh("t4", 14, "t2"); a.lh("t5", 28, "t2")
+            a.addiu("t6", "zero", -1); a.addu("t7", "zero", "zero")
+            a.beq("t3", "t6", "n1"); a.nop()
+            a.ori("t7", "t7", 1)
+            a.label("n1")
+            a.beq("t4", "t6", "n2"); a.nop()
+            a.ori("t7", "t7", 2)
+            a.label("n2")
+            a.beq("t5", "t6", "n3"); a.nop()
+            a.ori("t7", "t7", 4)
+            a.label("n3")
+            a.bne("t7", "zero", "st"); a.nop()
+            a.ori("t7", "t7", 1)   # never leave a song with no bit (vanilla value had N)
+            a.label("st")
+            a.sh("t7", off_f, "v0")
+            a.andi("t0", "t7", 1)
+            a.bne("t0", "zero", "ret"); a.nop()       # has NORMAL: keep 0
+            a.andi("t0", "t7", 2)
+            a.bne("t0", "zero", "set"); a.addiu("t1", "zero", 1)   # lowest = HARD
+            a.addiu("t1", "zero", 2)                  # ANOTHER only
+            a.label("set")
+            a.sh("t1", off_g, "v0")
+            a.label("ret")
+            a.xor("v0", "t5", "t6")
+            a.jr("ra"); a.sltu("v0", "zero", "v0")   # ANOTHER present (as 0x8001EF34)
+            a.label("rnd"); a.jr("ra"); a.addu("v0", "zero", "zero")
+
+        self.patches.append(_word_patch(self.exe, 0x8001E610, jal_word(0x8001EF34), jal_word(self._cave(cave)),
+                                        "phase4: difficulty mask from chart slots (N/H)"))
 
     # ---------------- RANDOM pool / availability ----------------
     def random_pool(self) -> None:

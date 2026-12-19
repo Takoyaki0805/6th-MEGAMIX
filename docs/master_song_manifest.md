@@ -200,7 +200,7 @@
   [cross-dedup] 'e-motion(2nd MIX)': KEPT 2ndmix (sid=22, len_q=1536, bga=[157, 158, 159], 1P_notes=151) | DROPPED best_hits (sid=57, len_q=1536, bga=[194, 195, 245], 1P_notes=151)
   [cross-dedup] 'Cat Song~Theme of UPA': KEPT yebisumix (sid=4, len_q=1977, bga=[15, 16, 17], 1P_notes=157) | DROPPED best_hits (sid=6, len_q=1977, bga=[251, 252, 253], 1P_notes=157)
   [cross-dedup] 'PAPAYAPA BOSSA': KEPT yebisumix (sid=6, len_q=2021, bga=[56, 57], 1P_notes=146) | DROPPED best_hits (sid=8, len_q=2021, bga=[258, 259], 1P_notes=146)
-  [cross-dedup] 'Stop Violence! Herbie Hammock': KEPT yebisumix (sid=9, len_q=1788, bga=[22, 23], 1P_notes=126) | DROPPED 3rdmix (sid=9, len_q=1788, bga=[31, 32, 5], 1P_notes=126)
+  [cross-dedup] 'Stop Violence!': KEPT yebisumix (sid=9, len_q=1788, bga=[22, 23], 1P_notes=126) | DROPPED 3rdmix (sid=9, len_q=1788, bga=[31, 32, 5], 1P_notes=126)
   [cross-dedup] 'METALGEAR SOLID~Main Theme': KEPT yebisumix (sid=11, len_q=1945, bga=[28, 29, 30], 1P_notes=186) | DROPPED 3rdmix (sid=15, len_q=1945, bga=[38, 39, 5], 1P_notes=182)
   [cross-dedup] 'METALGEAR SOLID~Main Theme': KEPT yebisumix (sid=11, len_q=1945, bga=[28, 29, 30], 1P_notes=186) | DROPPED best_hits (sid=23, len_q=1945, bga=[9, 10, 245], 1P_notes=182)
   [cross-dedup] 'La Bossanova de Fabienne': KEPT yebisumix (sid=12, len_q=2021, bga=[63, 64], 1P_notes=216) | DROPPED 3rdmix (sid=11, len_q=2021, bga=[172, 173, 5], 1P_notes=216)

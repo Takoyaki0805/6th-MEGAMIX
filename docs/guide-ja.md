@@ -116,6 +116,18 @@ GitHub のページの **Releases** から最新版の「Source code (zip)」を
 | | SUDDEN+ / HIDDEN+ | レーンカバー |
 | UI CUSTOMIZE | SELECT BGM | 選曲画面の BGM を、各作品の選曲 BGM に切り替える |
 
+### 難易度
+過去作の曲は、元の作品どおりの NORMAL / HARD / ANOTHER の割り振りです。1 曲 1 レベルの作品（2ndMIX・Yebisu MIX・3rdMIX・GOTTAMIX・BEST HITS・GOTTAMIX2）は NORMAL だけです。その曲に無い難易度は選曲画面に出ません。NORMAL が無い曲は、その曲にある一番低い難易度で始まります。
+
+### プレイ中の操作
+- 曲の開始時に HI-SPEED が ON なら: **START** を押しながら白鍵（1 / 3 / 5）で速く、黒鍵（2 / 4）で遅くなります。
+- SUDDEN+ か HIDDEN+ が ON なら: **START** を押しながら皿を回すとカバーが動きます。両方 ON のときは、START を 2 回押すと動かす方が切り替わります。
+- START を押している間、ハイスピード・白数字・緑数字が表示されます。
+- これらが ON のときは、ギブアップが **SELECT + START** 長押しになります（START だけでは止まりません）。
+
+### SURVIVAL（12 枚すべて揃っている場合だけ）
+12 枚すべてでビルドした場合、メインメニューの DISC CHANGE の場所に **SURVIVAL**（5thMIX のロゴ）が出ます。全曲を 1 曲ずつ続けて、EXPERT+ のゲージで遊びます。2ndMIX と 4thMIX の 1P / 2P で分かれた曲は、2P 用のほうを外しています。モード選択画面でいつもどおり START で参加し、どのモードを選んでもかまいません。全部で約 10 時間かかります。ディスクが足りない場合、DISC CHANGE は元のゲームのままです。
+
 ---
 
 ## 困ったとき

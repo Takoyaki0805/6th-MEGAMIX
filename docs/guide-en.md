@@ -116,6 +116,18 @@ On the song select screen, press SELECT to open OPTION, then press **START** to 
 | | SUDDEN+ / HIDDEN+ | Lane covers |
 | UI CUSTOMIZE | SELECT BGM | Use another mix's song-select music |
 
+### Difficulties
+The older discs' songs keep the NORMAL / HARD / ANOTHER layout of their original release. Mixes with one level per song (2ndMIX, Yebisu MIX, 3rdMIX, GOTTAMIX, BEST HITS, GOTTAMIX2) have NORMAL only. A difficulty a song doesn't have is hidden on the song select screen, and a song without NORMAL starts on the lowest difficulty it has.
+
+### During play
+- With HI-SPEED on as the song starts: hold **START** + white key (1 / 3 / 5) = faster, + black key (2 / 4) = slower.
+- With SUDDEN+ or HIDDEN+ on: hold **START** + turntable = move the cover. With both on, press START twice to switch which one moves.
+- Holding START shows the hi-speed, white number and green number.
+- While any of these is on, giving up takes **SELECT + START** held (instead of START alone).
+
+### SURVIVAL (all 12 discs only)
+If you built from all 12 discs, the main menu shows **SURVIVAL** (with 5thMIX's logo) where DISC CHANGE was. It plays every song once, back to back, with the EXPERT+ gauge. The 2P-side songs of 2ndMIX's and 4thMIX's 1P / 2P pairs are left out. Join with START on the mode select screen and pick any mode. It takes about 10 hours. With fewer discs, DISC CHANGE works as in the original game.
+
 ---
 
 ## Troubleshooting
